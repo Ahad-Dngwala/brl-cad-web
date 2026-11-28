@@ -79,8 +79,9 @@ module.exports = {
     'react/jsx-props-no-spreading': 'off',
     'import/prefer-default-export': 'off',
     'react/prop-types': 'off',
-    // React 19 dropped defaultProps on function components, defaults live in the signature
-    'react/require-default-props': ['error', { functions: 'defaultArguments' }],
+    // TypeScript's optional props already say a prop may be missing, and React 19
+    // dropped defaultProps on function components
+    'react/require-default-props': 'off',
     '@typescript-eslint/no-empty-function': ['error', {
       allow: ['arrowFunctions'],
     }],
