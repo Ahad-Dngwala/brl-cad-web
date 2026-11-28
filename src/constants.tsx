@@ -1,7 +1,7 @@
+import type { ISourceOptions } from '@tsparticles/engine';
 import type { TFunction } from 'i18next';
 import React, { ReactElement } from 'react';
 import { Translation } from 'react-i18next';
-import { IOptions, RecursivePartial } from 'tsparticles-engine';
 
 import {
   about1, about3, about4, since1979,
@@ -114,7 +114,7 @@ export const ABOUT_US = (t: TFunction) => [
   },
 ];
 
-export const particleOptions: RecursivePartial<IOptions> = {
+export const particleOptions: ISourceOptions = {
   fpsLimit: 120,
   interactivity: {
     events: {
@@ -126,7 +126,6 @@ export const particleOptions: RecursivePartial<IOptions> = {
         enable: true,
         mode: 'trail',
       },
-      resize: true,
     },
   },
   particles: {
@@ -152,12 +151,14 @@ export const particleOptions: RecursivePartial<IOptions> = {
       speed: 4,
     },
     number: {
+      // Same density as before: 40 particles per 800,000 px² of canvas
       density: {
         enable: true,
-        area: 800,
+        width: 1000,
+        height: 800,
       },
       value: 40,
-      max: 40,
+      limit: { value: 40 },
     },
     opacity: {
       value: 0.5,
