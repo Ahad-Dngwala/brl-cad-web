@@ -17,7 +17,7 @@ export const NAVIGATION_DATA: ConstantData[] = [
   { title: <Translation>{(t) => t('NAVIGATION.ABOUT')}</Translation>, value: '/about/' },
   { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: '/docs/' },
   { title: <Translation>{(t) => t('NAVIGATION.SUPPORT')}</Translation>, value: '/support/' },
-  { title: <Translation>{(t) => t('NAVIGATION.GALLERY')}</Translation>, value: 'https://brlcad.org/gallery/' },
+  { title: <Translation>{(t) => t('NAVIGATION.GALLERY')}</Translation>, value: '/gallery/' },
   // TODO: OGV is not deployed yet, restore this link once it is
   // { title: <Translation>{(t) => t('NAVIGATION.OGV')}</Translation>, value: '/ogv' },
 ];
@@ -60,7 +60,6 @@ export const LINKS = {
   // The release files stay on Apache; only the page moved into this site
   DOWNLOAD_FILES: 'https://brlcad.org/download/',
   DOCS_HTML: 'https://brlcad.org/docs/html/',
-  GALLERY: 'https://brlcad.org/gallery/',
   GIT_BRLCAD: 'https://git.brlcad.org/BRL-CAD/brlcad',
   GIT_BEXT: 'https://git.brlcad.org/BRL-CAD/bext',
   GIT_INSTALL: 'https://git.brlcad.org/BRL-CAD/brlcad/src/branch/main/INSTALL',
@@ -74,7 +73,11 @@ export const LINKS = {
   ZULIP_INVITE: 'mailto:devs@brlcad.org?subject=BRL-CAD%20Zulip%20invitation',
   NEWS_LIST: 'https://lists.sourceforge.net/lists/listinfo/brlcad-news',
   MAILING_LIST: 'https://sourceforge.net/p/brlcad/mailman/brlcad-users/',
+  FACEBOOK: 'https://www.facebook.com/BRL-CAD-387112738872/',
 };
+
+// Files in public/ are not prefixed by next/link, so add the base path by hand
+export const withBasePath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}${path}`;
 
 export const releaseNotesLink = (version: string) => `https://git.brlcad.org/BRL-CAD/brlcad/raw/tag/rel-${version.replace(/\./g, '-')}/NEWS`;
 
