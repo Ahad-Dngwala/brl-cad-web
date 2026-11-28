@@ -1,5 +1,4 @@
 import { classNames } from '@constants';
-import { GithubIcon } from '@icons';
 import Link from 'next/link';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,11 +8,10 @@ interface IProps {
   title: string;
   description: string;
   link: string;
-  isImage?: boolean;
 }
 
 export const RepositoryCard: React.FC<IProps> = ({
-  className = '', title, description, link, isImage = false,
+  className = '', title, description, link,
 }) => {
   const { t } = useTranslation();
 
@@ -24,7 +22,6 @@ export const RepositoryCard: React.FC<IProps> = ({
         <p>{description}</p>
         <Link target="_blank" href={link}>{t('PROJECT.VIEW_ALL')}</Link>
       </div>
-      {isImage && <GithubIcon />}
     </div>
   );
 };

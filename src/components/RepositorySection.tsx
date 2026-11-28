@@ -46,7 +46,7 @@ export const RepositorySection: React.FC<IProps> = () => {
       <Button
         elementType="a"
         className="brl-button--small brl-button--reverse"
-        href="/repositories"
+        href="/source/"
       >
         {t('PROJECT.BUTTON')}
       </Button>
