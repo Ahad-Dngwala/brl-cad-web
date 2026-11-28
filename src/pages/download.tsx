@@ -19,6 +19,7 @@ const Download: NextPage = () => {
     <>
       <Head>
         <title>{`${t('DOWNLOAD_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('DOWNLOAD_PAGE.META')} />
       </Head>
       <PageHeader title={t('DOWNLOAD_PAGE.TITLE')} />
       <div className="info-page download-page">

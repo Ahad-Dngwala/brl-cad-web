@@ -27,7 +27,7 @@ export const Highlights: React.FC<IProps> = () => {
       title: t('HIGHLIGHTS.HIGHLIGHT_3.TITLE'),
       description: t('HIGHLIGHTS.HIGHLIGHT_3.DESCRIPTION'),
       linkName: t('HIGHLIGHTS.HIGHLIGHT_3.BUTTON'),
-      link: LINKS.WIKIPEDIA,
+      link: LINKS.ABOUT,
     },
     {
       image: freeOpen,

@@ -1,12 +1,11 @@
-# BRL-CAD Web 2022
+# BRL-CAD Web
 
-[![IRC](https://img.shields.io/badge/chat-on%20irc%20channel-green.svg)](http://webchat.freenode.net/?channels=#brlcad)
-[![IRC](https://img.shields.io/badge/join-mailing%20list-green.svg)](https://lists.sourceforge.net/lists/listinfo/brlcad-devel)
-[![IRC](https://img.shields.io/badge/chat-zulip-green.svg)](https://brlcad.zulipchat.com/)
+[![Zulip](https://img.shields.io/badge/chat-zulip-green.svg)](https://brlcad.zulipchat.com/)
+[![Mailing list](https://img.shields.io/badge/join-mailing%20list-green.svg)](https://lists.sourceforge.net/lists/listinfo/brlcad-devel)
 
-This is the official website of BRL-CAD community, where users can access some details about this community. User can view the history and details bout the BRL-CAD project and images using gallery.
+The website of the BRL-CAD open source solid modeling project: the home page, news, about, support, gallery, downloads, source code and documentation landing pages.
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+It is a [Next.js](https://nextjs.org/) site exported as static files. Generated documentation, release files and other archives are not part of this repository; they stay on brlcad.org and the pages link to them.
 
 ## Table of Contents
 
@@ -19,50 +18,35 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 - [Learn More](#learn-more)
 
 ## Prerequisites
-Make sure you have installed all of the following prerequisites on your development machine:
-* Git - [Download & Install Git](https://git-scm.com/downloads). OSX and Linux machines typically have this already installed.
-* Node.js 26 (LTS) or newer - [Download & Install Node.js](https://nodejs.org/en/download/) and the npm package manager. With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in the project folder to get the version from `.nvmrc`. If you encounter any problems, you can also use this [GitHub Gist](https://gist.github.com/isaacs/579814) to install Node.js.
+* [Git](https://git-scm.com/downloads)
+* Node.js 26 or newer with npm. With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in the project folder to get the version from `.nvmrc`.
 
 ## Installation
 
-Clone this repo
-
 ```sh
-git clone https://github.com/divyanshugarg36/brl-cad-web.git
-```
-
-###### Install Nodejs :
-```
-sudo apt-get install nodejs
-```
-###### Clone the BRL-CAD Web Repository
-```
-sudo apt-get install git
-git clone https://github.com/divyanshugarg36/brl-cad-web
+git clone https://github.com/BRL-CAD/brl-cad-web.git
+cd brl-cad-web
+npm install
 ```
 
 ## Setup and Run
-Run this command
-```
+```sh
 npm run dev
 ```
 
-Then open Browser and type in URL
-```
-http://localhost:5000
-```
+Then open `http://localhost:5000`.
 
 ## Lint
-To run ESlint check run 
-```
-npm run lint 
+```sh
+npm run lint
 ```
 
 ## Build and deploy
-To build BRL-CAD Web run build script 
-```
+```sh
 npm run build
 ```
+On platforms without Turbopack support, such as FreeBSD, use `npx next build --webpack`.
+
 This generates a static export in the `out` folder. To preview it locally run
 ```
 npm start
@@ -70,6 +54,9 @@ npm start
 and open `http://localhost:5000`.
 
 The site is deployed as static files served by nginx in a FreeBSD jail managed with Bastille. See [bastille/README.md](bastille/README.md).
+
+## Content
+Page text lives in `src/i18n/locales/en.json`. Releases, with their news summaries and download files, are listed in `src/releases.json`: add a new release at the top and both the News and Download pages update.
 
 <!-- ## Contribution
 Please see [CONTRIBUTION.md](CONTRIBUTING.md) -->

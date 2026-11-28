@@ -3,7 +3,6 @@ import {
   Head, Html, Main, NextScript,
 } from 'next/document';
 import Script from 'next/script';
-import { useTranslation } from 'react-i18next';
 
 // Runs before the first paint, so the page never flashes in the wrong theme.
 // A saved choice wins, otherwise the theme follows the system setting.
@@ -15,11 +14,9 @@ const themeScript = `(function () {
 })();`;
 
 export default function Document() {
-  const { t } = useTranslation();
   return (
     <Html lang="en">
       <Head>
-        <meta name="description" content={t('INFORMATION.DESCRIPTION')} />
         <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH}/favicon.ico`} />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

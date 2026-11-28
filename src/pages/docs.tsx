@@ -74,6 +74,7 @@ const Docs: NextPage = () => {
     <>
       <Head>
         <title>{`${t('DOCS_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('DOCS_PAGE.META')} />
       </Head>
       <PageHeader title={t('DOCS_PAGE.TITLE')} />
       <div className="info-page docs-page">
