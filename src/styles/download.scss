@@ -1,0 +1,110 @@
+// The intro holds a sentence and the jump links, so stack them
+.download-page .info-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $rhythm;
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.download-jump {
+  @include flex($alignItems: baseline, $wrap: wrap);
+  @include font($fontSize: 14px, $color: var(--medium-grey));
+  gap: $rhythm * 0.5 $rhythm * 1.5;
+}
+
+.download-release {
+  background: var(--surface-bg);
+  box-shadow: 15px 15px 45px var(--black-10);
+  scroll-margin-top: $rhythm * 2;
+
+  &-heading {
+    padding: $rhythm * 2.5 $rhythm * 3 $rhythm * 2;
+    border-bottom: 1px solid var(--border-primary);
+
+    @include tablet {
+      padding: $rhythm * 2 $rhythm * 1.5 $rhythm * 1.5;
+    }
+
+    h2 {
+      margin-bottom: $rhythm * 0.5;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.download-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: $rhythm * 1.25 $rhythm * 3;
+    vertical-align: top;
+  }
+
+  th {
+    @include font($fontSize: 13px, $fontWeight: 700, $color: var(--medium-grey), $textTransform: uppercase);
+    letter-spacing: 0.06em;
+    background: var(--bg-grad-1);
+  }
+
+  td {
+    @include font($fontSize: 15px, $lineHeight: 1.5);
+  }
+
+  th:first-child {
+    width: 55%;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--border-primary);
+  }
+
+  // Phones: one block per file, with the platform and size under its name
+  @include tablet {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: $rhythm * 0.25 $rhythm;
+      padding: $rhythm * 1.5;
+    }
+
+    td {
+      padding: 0;
+    }
+
+    td:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.download-file {
+  overflow-wrap: anywhere;
+}
+
+.download-note {
+  @include font($fontSize: 13px, $color: var(--medium-grey));
+  display: block;
+  margin-top: 2px;
+}
+
+.download-size {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  @include tablet {
+    text-align: right;
+  }
+}
