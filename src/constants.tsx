@@ -1,5 +1,6 @@
+import type { TFunction } from 'i18next';
 import React, { ReactElement } from 'react';
-import { TFunction, Translation } from 'react-i18next';
+import { Translation } from 'react-i18next';
 import { IOptions, RecursivePartial } from 'tsparticles-engine';
 
 import {
