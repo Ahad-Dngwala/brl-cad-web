@@ -1,5 +1,5 @@
 import {
-  BEST_PRACTICES, ConstantData, NAVIGATION_DATA, SOCIAL_DATA,
+  BEST_PRACTICES, ConstantData, LINKS, NAVIGATION_DATA, SOCIAL_DATA,
 } from '@constants';
 import {
   FacebookIcon, LinkedInIcon, TwitterIcon, YoutubeIcon,
@@ -9,7 +9,7 @@ import Link from 'next/link';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BrlLogo } from './common';
+import { BrlLogo, Button } from './common';
 
 interface IProps { }
 
@@ -58,8 +58,14 @@ export const Footer: React.FC<IProps> = () => {
           );
         })}
       </div>
+      <div className="footer-news">
+        <p>{t('FOOTER.NEWS.DESCRIPTION')}</p>
+        <Button elementType="a" href={LINKS.NEWS_LIST} className="brl-button--small brl-button--reverse">
+          {t('FOOTER.NEWS.SUBSCRIBE')}
+        </Button>
+      </div>
       <Link className="footer-practices" href={BEST_PRACTICES.HREF}>
-        <Image alt="best practices" src={BEST_PRACTICES.IMAGE} height={20} width={184} />
+        <Image alt={t('FOOTER.BEST_PRACTICES')} src={BEST_PRACTICES.IMAGE} height={20} width={184} />
       </Link>
       <div className="footer-copyright">
         <h2>{t('FOOTER.TITLE', { year })}</h2>

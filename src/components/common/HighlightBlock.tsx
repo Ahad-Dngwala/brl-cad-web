@@ -29,8 +29,8 @@ export const HighlightBlock: React.FC<IProps> = ({
           elementType="a"
           href={`${link}`}
           className="main-button brl-button--small brl-button--reverse"
-          target="_blank"
-          aria-label="some more descriptive text that explains the link"
+          // Pages on this site open in place; other sites open in a new tab
+          target={link.startsWith('http') ? '_blank' : undefined}
         >
           {linkName}
         </Button>

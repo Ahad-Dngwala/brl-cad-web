@@ -1,16 +1,31 @@
 [{
     "version": "7.46.0",
     "date": "2026-10-12",
-    "summary": "Expanded STEP, IGES, and JT conversion, OpenSCAD CSG import/export, more reliable facetization, and modeling and ray-tracing fixes."
+    "summary": "Expanded STEP, IGES, and JT conversion, OpenSCAD CSG import/export, more reliable facetization, and modeling and ray-tracing fixes.",
+    "downloads": "Source code. Each archive contains the same source files; building is required.",
+    "files": [
+      { "name": "brlcad-7.46.0.tar.gz", "type": "Source archive · gzip", "platform": "Source code", "bytes": 136096513 },
+      { "name": "brlcad-7.46.0.tar.bz2", "type": "Source archive · bzip2", "platform": "Source code", "bytes": 125987397 },
+      { "name": "brlcad-7.46.0.zip", "type": "Source archive · ZIP", "platform": "Source code", "bytes": 142137079 }
+    ]
   },
   {
     "version": "7.44.0",
     "date": "2026-07-23",
-    "summary": "More procedural geometry generators, broader import support, rendering improvements, and the move to AsciiDoc with over 220 added manual pages."
+    "summary": "More procedural geometry generators, broader import support, rendering improvements, and the move to AsciiDoc with over 220 added manual pages.",
+    "downloads": "macOS binary download.",
+    "files": [
+      { "name": "BRL-CAD_7.44.0_macOS13.0_arm64.dmg", "type": "Disk image · DMG", "platform": "macOS 13.0", "arch": "Apple silicon (ARM64)", "bytes": 186610974 }
+    ]
   },
   {
     "version": "7.42.2",
     "date": "2026-03-13",
-    "summary": "A maintenance release addressing triangle-mesh ray-tracing corner cases, command behavior, dependencies, and documentation."
+    "summary": "A maintenance release addressing triangle-mesh ray-tracing corner cases, command behavior, dependencies, and documentation.",
+    "downloads": "Windows binary downloads. Choose either installer format.",
+    "files": [
+      { "name": "BRL-CAD_7.42.2_win64.exe", "type": "Installer · EXE", "platform": "Windows", "arch": "64-bit (x64)", "bytes": 106013895 },
+      { "name": "BRL-CAD_7.42.2_win64.msi", "type": "Installer · MSI", "platform": "Windows", "arch": "64-bit (x64)", "bytes": 136500192 }
+    ]
   }
 ]

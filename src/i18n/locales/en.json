@@ -47,7 +47,7 @@
     "HIGHLIGHT_3": {
       "TITLE": "Since 1979",
       "DESCRIPTION": "Mike Muuss began the initial architecture and design of BRL-CAD back in 1979. Development as a unified package began in 1983. The first public release was made in 1984. BRL-CAD became an open source project on 21 December 2004.",
-      "BUTTON": "Learn More..."
+      "BUTTON": "Read our history"
     },
     "HIGHLIGHT_4": {
       "TITLE": "Free & Open",
@@ -78,11 +78,12 @@
     }
   },
   "PROJECT": {
-    "TITLE": "Our Repositories",
-    "DESCRIPTION": "Mike Muuss began the initial architecture and design of BRL-CAD back in 1979. Development as a unified package began in 1983. The first public release was made in 1984. BRL-CAD became an open source project on 21 December 2004.",
-    "LABEL": "Link to all BRL-CAD projects",
-    "BUTTON": "View All",
-    "VIEW_ALL": "Visit Github"
+    "EYEBROW": "Open source since 2004",
+    "TITLE": "Read it. Build it. Make it better.",
+    "DESCRIPTION": "Browse the code, explore its history, and build BRL-CAD yourself. The primary repositories are publicly readable without an account.",
+    "BUTTON": "Build from source",
+    "BROWSE": "Browse the code",
+    "TERMINAL": "Commands to clone and build BRL-CAD"
   },
   "GET_INVOLVED": {
     "TITLE": "BRL-CAD is <1>backed by open</1> source community",
@@ -91,11 +92,16 @@
   "FOOTER": {
     "TITLE": "BRL-CAD © {{year}}",
     "DESCRIPTION": "All trademarks referenced herein are the properties of their respective owners. This site is not sponsored, endorsed, or run by the U.S. Government.",
+    "NEWS": {
+      "DESCRIPTION": "Get release announcements by email.",
+      "SUBSCRIBE": "Subscribe to the mailing list"
+    },
+    "BEST_PRACTICES": "OpenSSF Best Practices badge",
     "SOCIAL": {
       "FACEBOOK": "Follow us on Facebook",
       "LINKEDIN": "Follow us on LinkedIn",
       "TWITTER": "Follow us on Twitter",
-      "YOUTUBE": "Subscribe BRL-CAD on Youtube"
+      "YOUTUBE": "Find BRL-CAD on YouTube"
     }
   },
   "OGV": {
@@ -143,6 +149,7 @@
   },
   "ABOUT_PAGE": {
     "TITLE": "About",
+    "META": "Learn what BRL-CAD offers for solid modeling, geometric analysis, and programmable geometry, then find a practical place to begin.",
     "EYEBROW": "About BRL-CAD",
     "HEADING": "Model solids. Understand geometry.",
     "LEAD": "BRL-CAD is an open-source solid modeling system for creating 3D geometry, analyzing models, and building geometry tools.",
@@ -179,6 +186,7 @@
   },
   "NEWS_PAGE": {
     "TITLE": "News",
+    "META": "BRL-CAD release highlights, website updates, development activity, and public community announcements. No social-media account needed.",
     "EYEBROW": "Project updates",
     "LEAD": "Release highlights and updates from BRL-CAD. Read here without a social-media account.",
     "RELEASE_NEWS": "Release news",
@@ -212,6 +220,7 @@
   },
   "SUPPORT_PAGE": {
     "TITLE": "Support",
+    "META": "Read BRL-CAD's public Zulip discussions without an account, log in to participate, or browse documentation and discussion archives.",
     "EYEBROW": "Community support",
     "HEADING": "Get help.",
     "LEAD": "Ask the community about modeling, installation, builds, or your next idea.",
@@ -254,6 +263,221 @@
         "TITLE": "Give the topic a clear name.",
         "DESCRIPTION": "Keep related messages together. The community spans time zones, so leave enough detail for someone to answer later."
       }
+    }
+  },
+  "GALLERY_PAGE": {
+    "TITLE": "Gallery",
+    "META": "Explore real BRL-CAD models, procedural geometry, ray-traced imagery and geometric analysis. A curated gallery with sources and techniques.",
+    "EYEBROW": "BRL-CAD / Gallery",
+    "HEADING": "Beyond<br/>the surface.",
+    "DECK": "Solid geometry. Remarkable imagery.",
+    "INTRO": "From the elegance of an algorithm to the detail of an engineered assembly, explore what happens when precise models meet light.",
+    "EXPLORE": "Explore the collection",
+    "INTRO_NOTE": "Real BRL-CAD work, selected from project documentation and the historical gallery. Open any image to explore its story and source.",
+    "COLLECTION": {
+      "EYEBROW": "The collection",
+      "TITLE": "A closer look.",
+      "DESCRIPTION": "Engineering, generated forms and the art of seeing inside.",
+      "FILTER_LABEL": "Filter gallery",
+      "COUNT_one": "{{count}} piece",
+      "COUNT_other": "{{count}} pieces"
+    },
+    "CATEGORIES": {
+      "ALL": "All work",
+      "ENGINEERING": "Engineering",
+      "PROCEDURAL": "Procedural",
+      "RENDERING": "Rendering",
+      "ANALYSIS": "Analysis"
+    },
+    "CAPTION": {
+      "TECHNIQUES": "Techniques",
+      "SOURCE": "Source & method",
+      "ARCHIVE_SOURCE": "Archive source",
+      "ENLARGE": "Enlarge {{title}}"
+    },
+    "VIEWER": {
+      "CLOSE": "Close",
+      "CLOSE_LABEL": "Close image",
+      "PREVIOUS": "Previous",
+      "PREVIOUS_LABEL": "Previous image",
+      "NEXT": "Next",
+      "NEXT_LABEL": "Next image",
+      "ORIGINAL": "Open full-resolution source image"
+    },
+    "LAB": {
+      "EYEBROW": "The rendering lab",
+      "TITLE": "One model.<br/>Different answers.",
+      "DESCRIPTION": "These views use the same Cornell-box model and camera. Change how it is rendered to reveal shape, orientation or surface coordinates.",
+      "CONTROLS_LABEL": "Choose rendering style",
+      "SOURCE": "BRL-CAD renderer showcase",
+      "SOURCE_LINK": "Read the method and reproduce these views"
+    },
+    "COMMUNITY": {
+      "EYEBROW": "People behind the geometry",
+      "TITLE": "Keep exploring.",
+      "DESCRIPTION": "A few paths into the wider community, from creative coding to the next generation of tools.",
+      "STORIES": {
+        "CODING": {
+          "EYEBROW": "Creative coding / Jaipal Singh",
+          "TITLE": "Geometry as a program",
+          "DESCRIPTION": "A contributor's exploration of procedural modeling with Python and BRL-CAD.",
+          "LINK": "Read the story"
+        },
+        "INTERFACES": {
+          "EYEBROW": "New interfaces / Lorenzo Pegorari",
+          "TITLE": "Building what comes next",
+          "DESCRIPTION": "A 2025 contributor report on bringing a powerful geometry console to Arbalest.",
+          "LINK": "Explore the project"
+        },
+        "GENERATORS": {
+          "EYEBROW": "Make it yourself / BRL-CAD",
+          "TITLE": "Start with a rule",
+          "DESCRIPTION": "Discover the source generators behind the shells, lattices, gears and other procedural models.",
+          "LINK": "Open the full geometry guide"
+        }
+      },
+      "SUBMIT": {
+        "TITLE": "What are you making?",
+        "DESCRIPTION": "Share your BRL-CAD work with the community. Include the model or method, an image credit and permission to feature it.",
+        "ACTION": "Join the conversation"
+      }
+    },
+    "PROVENANCE": {
+      "TITLE": "Sources, not stock imagery.",
+      "DESCRIPTION": "Every image here is real BRL-CAD work, selected from project documentation or recovered from the official historical gallery. Captions link to the documented method or archive provenance. Historic images are not claims about current rendering speed.",
+      "ARCHIVE": "The recovered Earth and pen images are displayed with the website maintainer's permission. Their individual creators and original artwork licenses were not recorded; the documentation license does not apply to them.",
+      "CREDITS": "Image credits & curation notes",
+      "LICENSE": "Image license notes",
+      "FACEBOOK": "More from BRL-CAD on Facebook"
+    }
+  },
+  "SOURCE_PAGE": {
+    "TITLE": "Source Code",
+    "META": "Browse, clone, and build BRL-CAD from the project's primary source repositories.",
+    "EYEBROW": "Open source, all the way down",
+    "HEADING": "Read it. Build it. Make it better.",
+    "LEAD": "Browse the code, explore its history, and build BRL-CAD from source. The primary repositories are publicly readable without an account.",
+    "REPOSITORIES": {
+      "BRLCAD": {
+        "TITLE": "BRL-CAD",
+        "DESCRIPTION": "The solid modeling system, libraries, tools, and documentation.",
+        "LINK": "Browse BRL-CAD"
+      },
+      "BEXT": {
+        "TITLE": "External dependencies",
+        "DESCRIPTION": "The external dependencies used to build BRL-CAD, together with their source repositories.",
+        "LINK": "Browse bext"
+      }
+    },
+    "CLONE_BRLCAD": {
+      "TITLE": "Clone BRL-CAD",
+      "BUILD": "With BRL-CAD's build prerequisites installed, select this repository host when configuring. BRL-CAD passes it to the dependency build automatically. See the repository's <install>INSTALL instructions</install> for platform requirements and build options."
+    },
+    "CLONE_BEXT": {
+      "TITLE": "Clone bext with its submodules",
+      "DESCRIPTION": "The recorded submodule URLs retain their original GitHub addresses. This command directs BRL-CAD submodule downloads to this host for the clone and its recursive operations.",
+      "UPDATE": "For an existing bext checkout, use the same mapping for updates:",
+      "SEPARATE": "To build bext separately, configure it with <code>-DBEXT_REPOSITORY_ROOT=https://git.brlcad.org/BRL-CAD</code>."
+    },
+    "CONTRIBUTE": {
+      "TITLE": "Contribute",
+      "DESCRIPTION": "Cloning and browsing are open to everyone. <support>Join the community</support> to discuss improvements or request contributor access.",
+      "DOWNLOADS": "Release downloads",
+      "ALL": "All repositories"
+    }
+  },
+  "DOWNLOAD_PAGE": {
+    "TITLE": "Downloads",
+    "META": "Download BRL-CAD source code and installers for available releases, organized by version and platform.",
+    "EYEBROW": "Get BRL-CAD",
+    "HEADING": "Download BRL-CAD.",
+    "LEAD": "Choose an installer for your platform, or download source code to build BRL-CAD yourself. Available files are grouped by release, newest first.",
+    "SOURCE": "For development repositories and clone instructions, visit the <source>source code page</source>.",
+    "JUMP": "Jump to release:",
+    "RELEASE": "Release {{version}}",
+    "LATEST": "Latest",
+    "NOTES": "Release notes",
+    "COLUMNS": {
+      "FILE": "Download",
+      "PLATFORM": "Platform",
+      "SIZE": "Size"
+    },
+    "SIZE": "{{size}} MB",
+    "HELP": "Need help? Read the <docs>documentation</docs> or <support>ask the community</support>."
+  },
+  "DOCS_PAGE": {
+    "TITLE": "Documentation",
+    "META": "Learn BRL-CAD with tutorials, practical guides, command references, developer documentation, and translated editions.",
+    "EYEBROW": "Learn · Build · Explore",
+    "HEADING": "From your first solid to a custom geometry application.",
+    "LEAD": "Find the guides, examples, and reference you need to build with BRL-CAD.",
+    "SEARCH_JUMP": "Search all documentation",
+    "START": {
+      "TITLE": "Choose your starting point",
+      "MODEL": {
+        "STEP": "New to BRL-CAD",
+        "TITLE": "Make your first model",
+        "DESCRIPTION": "Start with a sphere, learn the modeling tools, and work through a complete sequence of practical lessons.",
+        "LINK": "Start the first lesson"
+      },
+      "FUNDAMENTALS": {
+        "STEP": "The bigger picture",
+        "TITLE": "Learn the fundamentals",
+        "DESCRIPTION": "Explore the modeling approach, ray tracing, geometry conversion, and a complete tutorial series.",
+        "LINK": "Open the tutorial series"
+      },
+      "DEVELOP": {
+        "STEP": "For builders",
+        "TITLE": "Develop with BRL-CAD",
+        "DESCRIPTION": "Understand the architecture, work with geometry libraries, or contribute your first improvement.",
+        "LINK": "Read the developer guide"
+      }
+    },
+    "TOPICS": {
+      "TITLE": "Explore by topic",
+      "tutorials": { "TITLE": "Tutorials", "DESCRIPTION": "Step-by-step modeling lessons" },
+      "guides": { "TITLE": "Guides & articles", "DESCRIPTION": "Tools, techniques, and workflows" },
+      "modeling": { "TITLE": "Modeling commands", "DESCRIPTION": "MGED and GED reference" },
+      "commands": { "TITLE": "Command-line tools", "DESCRIPTION": "Conversion, rendering, and utilities" },
+      "developers": { "TITLE": "Developer guides", "DESCRIPTION": "Architecture and contributing" },
+      "libraries": { "TITLE": "Library reference", "DESCRIPTION": "Programming interfaces" },
+      "formats": { "TITLE": "File formats", "DESCRIPTION": "Geometry and data specifications" },
+      "books": { "TITLE": "Books", "DESCRIPTION": "Long-form tutorials and handbooks" }
+    },
+    "CATEGORIES": {
+      "tutorials": "Tutorials",
+      "guides": "Guides & articles",
+      "books": "Books",
+      "modeling": "Modeling commands",
+      "commands": "Command-line tools",
+      "developers": "Developer guides",
+      "libraries": "Library reference",
+      "formats": "File formats",
+      "presentations": "Presentations",
+      "overview": "Project overview"
+    },
+    "SEARCH": {
+      "TITLE": "Find a document",
+      "CATALOG": "Browse the complete catalog",
+      "QUERY": "Search documentation",
+      "PLACEHOLDER": "Try “ray tracing”, “brep”, or “mged”",
+      "TOPIC": "Topic",
+      "ALL_TOPICS": "All topics",
+      "LANGUAGE": "Language",
+      "ALL_LANGUAGES": "All languages",
+      "LOADING": "Loading the documentation catalog…",
+      "FAILED": "Search is temporarily unavailable. Browse the complete catalog or use the topic links above.",
+      "EMPTY": "No documents found. Try a command name, a broader phrase, or another language.",
+      "COUNT_one": "{{count}} document · showing {{showing}}",
+      "COUNT_other": "{{count}} documents · showing {{showing}}",
+      "MORE": "Show more documents",
+      "TEMPLATE": "Authoring template"
+    },
+    "FOOTER": {
+      "ABOUT": "Documentation from the BRL-CAD source tree. Translated editions are included where available.",
+      "MANIFEST": "Source snapshot & build details",
+      "BUILD": "Rebuild this documentation",
+      "HELP": "Get help"
     }
   }
 }

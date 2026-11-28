@@ -17,6 +17,7 @@ const News: NextPage = () => {
     <>
       <Head>
         <title>{`${t('NEWS_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('NEWS_PAGE.META')} />
       </Head>
       <PageHeader title={t('NEWS_PAGE.TITLE')} />
       <div className="info-page">
@@ -42,7 +43,7 @@ const News: NextPage = () => {
               i18nKey="NEWS_PAGE.UPDATE.DESCRIPTION"
               components={{
                 docs: <Link className="info-link" href={LINKS.DOCS} />,
-                gallery: <Link className="info-link" href={LINKS.GALLERY} />,
+                gallery: <Link className="info-link" href="/gallery/" />,
                 support: <Link className="info-link" href="/support/" />,
               }}
             />
@@ -87,7 +88,7 @@ const News: NextPage = () => {
               <p>
                 <Trans
                   i18nKey="NEWS_PAGE.FOLLOW.DEVELOPMENT.DESCRIPTION"
-                  components={{ source: <Link className="info-link" href={LINKS.SOURCE} /> }}
+                  components={{ source: <Link className="info-link" href="/source/" /> }}
                 />
               </p>
             </InfoCard>

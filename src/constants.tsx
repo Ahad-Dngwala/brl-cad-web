@@ -13,12 +13,12 @@ export interface ConstantData {
 }
 
 export const NAVIGATION_DATA: ConstantData[] = [
-  { title: <Translation>{(t) => t('NAVIGATION.DOWNLOAD')}</Translation>, value: 'https://brlcad.org/download/' },
+  { title: <Translation>{(t) => t('NAVIGATION.DOWNLOAD')}</Translation>, value: '/download/' },
   { title: <Translation>{(t) => t('NAVIGATION.NEWS')}</Translation>, value: '/news/' },
   { title: <Translation>{(t) => t('NAVIGATION.ABOUT')}</Translation>, value: '/about/' },
-  { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: 'https://brlcad.org/docs/' },
+  { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: '/docs/' },
   { title: <Translation>{(t) => t('NAVIGATION.SUPPORT')}</Translation>, value: '/support/' },
-  { title: <Translation>{(t) => t('NAVIGATION.GALLERY')}</Translation>, value: 'https://brlcad.org/gallery/' },
+  { title: <Translation>{(t) => t('NAVIGATION.GALLERY')}</Translation>, value: '/gallery/' },
   // TODO: OGV is not deployed yet, restore this link once it is
   // { title: <Translation>{(t) => t('NAVIGATION.OGV')}</Translation>, value: '/ogv' },
 ];
@@ -49,17 +49,22 @@ export const SOCIAL_DATA = (t: TFunction): (ConstantData & { label: string })[] 
 ];
 
 export const LINKS = {
-  GITHUB: 'https://github.com/BRL-CAD/brlcad',
+  DOWNLOAD: '/download/',
+  ABOUT: '/about/',
   IRC_LINK: 'https://brlcad.zulipchat.com/',
   LEARN_MORE_PDF: 'https://brlcad.org/HACKING_BRL-CAD.pdf',
-  WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',
   OGV_LINK: 'https://ogv-five.vercel.app/',
   // Served by brlcad.org itself, outside this site
-  DOCS: 'https://brlcad.org/docs/',
+  DOCS: '/docs/',
+  // The generated documentation and its search index stay on Apache
+  DOCS_FILES: 'https://brlcad.org/docs/',
+  // The release files stay on Apache; only the page moved into this site
+  DOWNLOAD_FILES: 'https://brlcad.org/download/',
   DOCS_HTML: 'https://brlcad.org/docs/html/',
-  GALLERY: 'https://brlcad.org/gallery/',
-  SOURCE: 'https://brlcad.org/source/',
-  DOWNLOAD: 'https://brlcad.org/download/',
+  GIT_BRLCAD: 'https://git.brlcad.org/BRL-CAD/brlcad',
+  GIT_BEXT: 'https://git.brlcad.org/BRL-CAD/bext',
+  GIT_INSTALL: 'https://git.brlcad.org/BRL-CAD/brlcad/src/branch/main/INSTALL',
+  GIT_ALL: 'https://git.brlcad.org/BRL-CAD',
   RELEASE_TAGS: 'https://git.brlcad.org/BRL-CAD/brlcad/tags',
   DEVELOPMENT: 'https://git.brlcad.org/BRL-CAD/brlcad/commits/branch/main',
   ZULIP_LOGIN: 'https://brlcad.zulipchat.com/login/',
@@ -67,8 +72,13 @@ export const LINKS = {
   ZULIP_ANNOUNCE: 'https://brlcad.zulipchat.com/#narrow/channel/104061-announce',
   ZULIP_GSOC: 'https://brlcad.zulipchat.com/#narrow/channel/111975-Google-Summer-of-Code',
   ZULIP_INVITE: 'mailto:devs@brlcad.org?subject=BRL-CAD%20Zulip%20invitation',
+  NEWS_LIST: 'https://lists.sourceforge.net/lists/listinfo/brlcad-news',
   MAILING_LIST: 'https://sourceforge.net/p/brlcad/mailman/brlcad-users/',
+  FACEBOOK: 'https://www.facebook.com/BRL-CAD-387112738872/',
 };
+
+// Files in public/ are not prefixed by next/link, so add the base path by hand
+export const withBasePath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}${path}`;
 
 export const releaseNotesLink = (version: string) => `https://git.brlcad.org/BRL-CAD/brlcad/raw/tag/rel-${version.replace(/\./g, '-')}/NEWS`;
 
@@ -165,6 +175,6 @@ export const particleOptions: RecursivePartial<IOptions> = {
 export const classNames = (...classes: (string | boolean | undefined)[]) => classes.filter(Boolean).join(' ');
 
 export const BEST_PRACTICES = {
-  HREF: 'https://bestpractices.coreinfrastructure.org/projects/66',
-  IMAGE: 'https://bestpractices.coreinfrastructure.org/projects/66/badge',
+  HREF: 'https://www.bestpractices.dev/en/projects/66',
+  IMAGE: 'https://www.bestpractices.dev/projects/66/badge',
 };

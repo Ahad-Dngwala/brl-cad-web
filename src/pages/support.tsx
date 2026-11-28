@@ -16,6 +16,7 @@ const Support: NextPage = () => {
     <>
       <Head>
         <title>{`${t('SUPPORT_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('SUPPORT_PAGE.META')} />
       </Head>
       <PageHeader title={t('SUPPORT_PAGE.TITLE')} />
       <div className="info-page">

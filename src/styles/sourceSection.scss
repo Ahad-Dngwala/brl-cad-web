@@ -1,0 +1,122 @@
+.source-section {
+  padding: $rhythm * 10;
+
+  @include tablet-large {
+    padding: $rhythm * 5;
+  }
+
+  @include tablet {
+    padding: $rhythm * 3 $rhythm * 1.5;
+  }
+
+  &-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: $rhythm * 5;
+    max-width: 1200px;
+    margin: auto;
+    background: var(--surface-bg);
+    box-shadow: 15px 15px 45px var(--black-10);
+    padding: $rhythm * 5;
+
+    @include tablet-large {
+      gap: $rhythm * 3;
+      padding: $rhythm * 3;
+    }
+
+    @include tablet-medium {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include tablet {
+      padding: $rhythm * 2;
+    }
+  }
+
+  &-eyebrow {
+    @include font($fontSize: 14px, $fontWeight: 700, $color: var(--primary-color), $textTransform: uppercase);
+    letter-spacing: 0.08em;
+    margin-bottom: $rhythm;
+  }
+
+  h2 {
+    @include font($fontSize: 36px, $lineHeight: 1.2, $fontWeight: 500);
+    margin-bottom: $rhythm * 1.5;
+
+    @include tablet {
+      @include font($fontSize: 28px);
+    }
+  }
+
+  &-text > p:not(.source-section-eyebrow) {
+    @include font($fontSize: 16px, $lineHeight: 1.6, $color: var(--medium-grey));
+  }
+
+  &-actions {
+    @include flex($alignItems: center, $wrap: wrap);
+    gap: $rhythm * 2;
+    margin-top: $rhythm * 3;
+  }
+
+  &-link {
+    @include font($fontSize: 14px, $fontWeight: 700, $color: var(--primary-color), $textTransform: uppercase);
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// A terminal window, dark in both themes
+.source-terminal {
+  margin: 0;
+  background: #161616;
+  border-radius: radius(1);
+  box-shadow: 0 20px 45px var(--black-30);
+  overflow: hidden;
+
+  &-bar {
+    @include flex($alignItems: center);
+    gap: $rhythm * 0.5;
+    background: #262626;
+    padding: $rhythm * 0.75 $rhythm;
+
+    span {
+      width: $rhythm;
+      height: $rhythm;
+      border-radius: 50%;
+      background: #555555;
+
+      &:first-child {
+        background: var(--primary-color);
+      }
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: $rhythm * 2;
+    overflow-x: auto;
+  }
+
+  code {
+    @include font($fontSize: 14px, $lineHeight: 1.7, $color: #EDEDED);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    white-space: pre;
+  }
+
+  &-command {
+    display: block;
+
+    & + & {
+      margin-top: $rhythm;
+    }
+  }
+
+  &-prompt {
+    color: var(--primary-color);
+    user-select: none;
+  }
+}
