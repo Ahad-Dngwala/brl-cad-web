@@ -78,9 +78,12 @@
     }
   },
   "PROJECT": {
-    "TITLE": "Source Code",
-    "DESCRIPTION": "BRL-CAD has been open source since 2004. Browse the code, explore its history, and build it yourself. The primary repositories are publicly readable without an account.",
-    "BUTTON": "Build from source"
+    "EYEBROW": "Open source since 2004",
+    "TITLE": "Read it. Build it. Make it better.",
+    "DESCRIPTION": "Browse the code, explore its history, and build BRL-CAD yourself. The primary repositories are publicly readable without an account.",
+    "BUTTON": "Build from source",
+    "BROWSE": "Browse the code",
+    "TERMINAL": "Commands to clone and build BRL-CAD"
   },
   "GET_INVOLVED": {
     "TITLE": "BRL-CAD is <1>backed by open</1> source community",

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import {
   AboutUs, Features, GetInvolved, Highlights, Information,
-  Main, RepositorySection,
+  Main, SourceSection,
 } from '../components';
 
 const Home: NextPage = () => {
@@ -20,7 +20,7 @@ const Home: NextPage = () => {
       <Information />
       <Highlights />
       <AboutUs />
-      <RepositorySection />
+      <SourceSection />
       <GetInvolved />
     </>
   );
