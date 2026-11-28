@@ -1,6 +1,6 @@
 import '../styles/index.scss';
 import '../i18n';
-import 'modern-css-reset';
+import 'modern-css-reset/dist/reset.min.css';
 
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
