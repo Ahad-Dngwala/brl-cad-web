@@ -48,7 +48,6 @@ export const SOCIAL_DATA = (t: TFunction): (ConstantData & { label: string })[] 
 ];
 
 export const LINKS = {
-  GITHUB: 'https://github.com/BRL-CAD/brlcad',
   IRC_LINK: 'https://brlcad.zulipchat.com/',
   LEARN_MORE_PDF: 'https://brlcad.org/HACKING_BRL-CAD.pdf',
   WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',

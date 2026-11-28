@@ -1,14 +1,16 @@
 import { LINKS } from '@constants';
-import { GithubIcon } from '@icons';
 import Image from 'next/legacy/image';
-import Link from 'next/link';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import projects from '../repositories.json';
 import { Button, RepositoryCard } from './common';
 
 interface IProps { }
+
+const REPOSITORIES = [
+  { key: 'BRLCAD', link: LINKS.GIT_BRLCAD },
+  { key: 'BEXT', link: LINKS.GIT_BEXT },
+];
 
 export const RepositorySection: React.FC<IProps> = () => {
   const { t } = useTranslation();
@@ -25,21 +27,18 @@ export const RepositorySection: React.FC<IProps> = () => {
         />
         <div className="repository-main-body">
           <h1>{t('PROJECT.TITLE')}</h1>
-          <p>
-            {t('PROJECT.DESCRIPTION')}
-          </p>
-          <Link aria-label={t('PROJECT.LABEL')} href={LINKS.GITHUB}>
-            <GithubIcon />
-          </Link>
+          <p>{t('PROJECT.DESCRIPTION')}</p>
+          <pre className="info-code"><code>git clone https://git.brlcad.org/BRL-CAD/brlcad.git</code></pre>
         </div>
       </div>
       <div className="repository-section-list">
-        {projects.slice(0, 2).map(({ title, description, link }) => (
+        {REPOSITORIES.map(({ key, link }) => (
           <RepositoryCard
-            key={title}
-            title={title}
-            description={description}
+            key={key}
+            title={t(`SOURCE_PAGE.REPOSITORIES.${key}.TITLE`)}
+            description={t(`SOURCE_PAGE.REPOSITORIES.${key}.DESCRIPTION`)}
             link={link}
+            linkName={t(`SOURCE_PAGE.REPOSITORIES.${key}.LINK`)}
           />
         ))}
       </div>

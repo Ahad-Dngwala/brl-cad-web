@@ -78,11 +78,9 @@
     }
   },
   "PROJECT": {
-    "TITLE": "Our Repositories",
-    "DESCRIPTION": "Mike Muuss began the initial architecture and design of BRL-CAD back in 1979. Development as a unified package began in 1983. The first public release was made in 1984. BRL-CAD became an open source project on 21 December 2004.",
-    "LABEL": "Link to all BRL-CAD projects",
-    "BUTTON": "View All",
-    "VIEW_ALL": "Visit Github"
+    "TITLE": "Source Code",
+    "DESCRIPTION": "BRL-CAD has been open source since 2004. Browse the code, explore its history, and build it yourself. The primary repositories are publicly readable without an account.",
+    "BUTTON": "Build from source"
   },
   "GET_INVOLVED": {
     "TITLE": "BRL-CAD is <1>backed by open</1> source community",

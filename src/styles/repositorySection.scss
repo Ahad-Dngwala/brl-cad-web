@@ -30,6 +30,8 @@
     }
 
     &-body {
+      // Lets the command block scroll instead of widening the panel
+      min-width: 0;
       padding: $rhythm * 2 $rhythm * 4;
 
       h1 {
@@ -42,20 +44,8 @@
         margin-bottom: $rhythm;
       }
 
-      a {
-        cursor: pointer;
-        background-color: transparent;
-        padding: 0;
-        margin: 0;
-        border: none;
-        width: fit-content;
-        height: fit-content;
-
-        svg {
-          fill: var(--white);
-          height: $rhythm * 6;
-          width: $rhythm * 6;
-        }
+      .info-code {
+        margin-bottom: 0;
       }
     }
   }
@@ -74,6 +64,7 @@
 
   [type="button"] {
     margin: auto;
-    width: $rhythm * 10;
+    width: fit-content;
+    min-width: $rhythm * 10;
   }
 }
