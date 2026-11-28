@@ -48,7 +48,6 @@ export const SOCIAL_DATA = (t: TFunction): (ConstantData & { label: string })[] 
 ];
 
 export const LINKS = {
-  GITHUB: 'https://github.com/BRL-CAD/brlcad',
   IRC_LINK: 'https://brlcad.zulipchat.com/',
   LEARN_MORE_PDF: 'https://brlcad.org/HACKING_BRL-CAD.pdf',
   WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',
@@ -56,7 +55,10 @@ export const LINKS = {
   // Served by brlcad.org itself, outside this site
   DOCS: 'https://brlcad.org/docs/',
   DOCS_HTML: 'https://brlcad.org/docs/html/',
-  SOURCE: 'https://brlcad.org/source/',
+  GIT_BRLCAD: 'https://git.brlcad.org/BRL-CAD/brlcad',
+  GIT_BEXT: 'https://git.brlcad.org/BRL-CAD/bext',
+  GIT_INSTALL: 'https://git.brlcad.org/BRL-CAD/brlcad/src/branch/main/INSTALL',
+  GIT_ALL: 'https://git.brlcad.org/BRL-CAD',
   DOWNLOAD: 'https://brlcad.org/download/',
   RELEASE_TAGS: 'https://git.brlcad.org/BRL-CAD/brlcad/tags',
   DEVELOPMENT: 'https://git.brlcad.org/BRL-CAD/brlcad/commits/branch/main',

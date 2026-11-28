@@ -71,7 +71,7 @@ const About: NextPage = () => {
             <Trans
               i18nKey="ABOUT_PAGE.COMMUNITY.DESCRIPTION"
               components={{
-                source: <Link className="info-link" href={LINKS.SOURCE} />,
+                source: <Link className="info-link" href="/source/" />,
                 support: <Link className="info-link" href="/support/" />,
                 guide: <Link className="info-link" href={`${LINKS.DOCS_HTML}devguides/getting_started_as_contributor.html`} />,
               }}

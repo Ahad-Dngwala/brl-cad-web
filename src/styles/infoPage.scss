@@ -148,6 +148,35 @@
   margin-bottom: $rhythm * 0.5;
 }
 
+// Shell commands: keep each line intact and let long ones scroll sideways
+.info-code {
+  background: var(--band-bg);
+  color: #F2F2F2;
+  border-left: 3px solid var(--primary-color);
+  padding: $rhythm * 1.5 $rhythm * 2;
+  margin-bottom: $rhythm * 1.5;
+  overflow-x: auto;
+
+  code {
+    @include font($fontSize: 14px, $lineHeight: 1.6);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    white-space: pre;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Inline code in running text
+.info-page p code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  background: var(--border-primary);
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+
 .info-link {
   @include font($fontWeight: 500, $color: var(--primary-color));
 

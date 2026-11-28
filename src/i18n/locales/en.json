@@ -78,11 +78,12 @@
     }
   },
   "PROJECT": {
-    "TITLE": "Our Repositories",
-    "DESCRIPTION": "Mike Muuss began the initial architecture and design of BRL-CAD back in 1979. Development as a unified package began in 1983. The first public release was made in 1984. BRL-CAD became an open source project on 21 December 2004.",
-    "LABEL": "Link to all BRL-CAD projects",
-    "BUTTON": "View All",
-    "VIEW_ALL": "Visit Github"
+    "EYEBROW": "Open source since 2004",
+    "TITLE": "Read it. Build it. Make it better.",
+    "DESCRIPTION": "Browse the code, explore its history, and build BRL-CAD yourself. The primary repositories are publicly readable without an account.",
+    "BUTTON": "Build from source",
+    "BROWSE": "Browse the code",
+    "TERMINAL": "Commands to clone and build BRL-CAD"
   },
   "GET_INVOLVED": {
     "TITLE": "BRL-CAD is <1>backed by open</1> source community",
@@ -339,6 +340,40 @@
       "CREDITS": "Image credits & curation notes",
       "LICENSE": "Image license notes",
       "FACEBOOK": "More from BRL-CAD on Facebook"
+    }
+  },
+  "SOURCE_PAGE": {
+    "TITLE": "Source Code",
+    "EYEBROW": "Open source, all the way down",
+    "HEADING": "Read it. Build it. Make it better.",
+    "LEAD": "Browse the code, explore its history, and build BRL-CAD from source. The primary repositories are publicly readable without an account.",
+    "REPOSITORIES": {
+      "BRLCAD": {
+        "TITLE": "BRL-CAD",
+        "DESCRIPTION": "The solid modeling system, libraries, tools, and documentation.",
+        "LINK": "Browse BRL-CAD"
+      },
+      "BEXT": {
+        "TITLE": "External dependencies",
+        "DESCRIPTION": "The external dependencies used to build BRL-CAD, together with their source repositories.",
+        "LINK": "Browse bext"
+      }
+    },
+    "CLONE_BRLCAD": {
+      "TITLE": "Clone BRL-CAD",
+      "BUILD": "With BRL-CAD's build prerequisites installed, select this repository host when configuring. BRL-CAD passes it to the dependency build automatically. See the repository's <install>INSTALL instructions</install> for platform requirements and build options."
+    },
+    "CLONE_BEXT": {
+      "TITLE": "Clone bext with its submodules",
+      "DESCRIPTION": "The recorded submodule URLs retain their original GitHub addresses. This command directs BRL-CAD submodule downloads to this host for the clone and its recursive operations.",
+      "UPDATE": "For an existing bext checkout, use the same mapping for updates:",
+      "SEPARATE": "To build bext separately, configure it with <code>-DBEXT_REPOSITORY_ROOT=https://git.brlcad.org/BRL-CAD</code>."
+    },
+    "CONTRIBUTE": {
+      "TITLE": "Contribute",
+      "DESCRIPTION": "Cloning and browsing are open to everyone. <support>Join the community</support> to discuss improvements or request contributor access.",
+      "DOWNLOADS": "Release downloads",
+      "ALL": "All repositories"
     }
   }
 }
