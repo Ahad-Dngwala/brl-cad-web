@@ -255,5 +255,39 @@
         "DESCRIPTION": "Keep related messages together. The community spans time zones, so leave enough detail for someone to answer later."
       }
     }
+  },
+  "SOURCE_PAGE": {
+    "TITLE": "Source Code",
+    "EYEBROW": "Open source, all the way down",
+    "HEADING": "Read it. Build it. Make it better.",
+    "LEAD": "Browse the code, explore its history, and build BRL-CAD from source. The primary repositories are publicly readable without an account.",
+    "REPOSITORIES": {
+      "BRLCAD": {
+        "TITLE": "BRL-CAD",
+        "DESCRIPTION": "The solid modeling system, libraries, tools, and documentation.",
+        "LINK": "Browse BRL-CAD"
+      },
+      "BEXT": {
+        "TITLE": "External dependencies",
+        "DESCRIPTION": "The external dependencies used to build BRL-CAD, together with their source repositories.",
+        "LINK": "Browse bext"
+      }
+    },
+    "CLONE_BRLCAD": {
+      "TITLE": "Clone BRL-CAD",
+      "BUILD": "With BRL-CAD's build prerequisites installed, select this repository host when configuring. BRL-CAD passes it to the dependency build automatically. See the repository's <install>INSTALL instructions</install> for platform requirements and build options."
+    },
+    "CLONE_BEXT": {
+      "TITLE": "Clone bext with its submodules",
+      "DESCRIPTION": "The recorded submodule URLs retain their original GitHub addresses. This command directs BRL-CAD submodule downloads to this host for the clone and its recursive operations.",
+      "UPDATE": "For an existing bext checkout, use the same mapping for updates:",
+      "SEPARATE": "To build bext separately, configure it with <code>-DBEXT_REPOSITORY_ROOT=https://git.brlcad.org/BRL-CAD</code>."
+    },
+    "CONTRIBUTE": {
+      "TITLE": "Contribute",
+      "DESCRIPTION": "Cloning and browsing are open to everyone. <support>Join the community</support> to discuss improvements or request contributor access.",
+      "DOWNLOADS": "Release downloads",
+      "ALL": "All repositories"
+    }
   }
 }

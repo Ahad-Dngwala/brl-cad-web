@@ -87,7 +87,7 @@ const News: NextPage = () => {
               <p>
                 <Trans
                   i18nKey="NEWS_PAGE.FOLLOW.DEVELOPMENT.DESCRIPTION"
-                  components={{ source: <Link className="info-link" href={LINKS.SOURCE} /> }}
+                  components={{ source: <Link className="info-link" href="/source/" /> }}
                 />
               </p>
             </InfoCard>
