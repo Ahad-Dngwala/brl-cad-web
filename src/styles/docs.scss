@@ -1,0 +1,155 @@
+.docs-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $rhythm * 1.5;
+  margin-top: $rhythm * 2;
+
+  @include tablet-large {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.docs-topic {
+  @include flex($direction: column);
+  gap: $rhythm * 0.25;
+  background: var(--surface-bg);
+  border-left: 3px solid var(--primary-color);
+  padding: $rhythm * 1.5 $rhythm * 2;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  strong {
+    @include font($fontSize: 17px, $fontWeight: 500);
+  }
+
+  span {
+    @include font($fontSize: 14px, $lineHeight: 1.4, $color: var(--medium-grey));
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px var(--black-10);
+
+    strong {
+      color: var(--primary-color);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+.docs-library {
+  scroll-margin-top: $rhythm * 2;
+
+  &-heading {
+    @include flex($justifyContent: space-between, $alignItems: baseline, $wrap: wrap);
+    gap: $rhythm * 0.5 $rhythm * 2;
+    margin-bottom: $rhythm * 2;
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.docs-search {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: $rhythm * 1.5;
+  margin-bottom: $rhythm * 2;
+
+  @include tablet-medium {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    label:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  label {
+    @include flex($direction: column);
+    @include font($fontSize: 13px, $fontWeight: 700, $color: var(--medium-grey), $textTransform: uppercase);
+    gap: $rhythm * 0.5;
+    letter-spacing: 0.06em;
+  }
+
+  input,
+  select {
+    @include font($fontSize: 16px, $fontWeight: 400, $color: var(--text-color), $textTransform: none);
+    width: 100%;
+    height: $rhythm * 4;
+    padding: 0 $rhythm;
+    background: var(--bg-grad-1);
+    border: 1px solid var(--border-primary);
+    border-radius: radius(1);
+    letter-spacing: normal;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.info-page .docs-status {
+  @include font($fontSize: 14px, $color: var(--medium-grey));
+  margin-bottom: $rhythm * 1.5;
+}
+
+.docs-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.docs-result {
+  padding: $rhythm * 1.5 0;
+  border-top: 1px solid var(--border-primary);
+
+  a {
+    @include font($fontSize: 17px, $fontWeight: 500, $color: var(--primary-color));
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  .info-page & p {
+    @include font($fontSize: 14px, $lineHeight: 1.5, $color: var(--medium-grey));
+    display: -webkit-box;
+    margin: $rhythm * 0.25 0;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  small {
+    @include font($fontSize: 12px, $fontWeight: 700, $color: var(--secondary-color), $textTransform: uppercase);
+    letter-spacing: 0.06em;
+  }
+}
+
+.docs-more {
+  margin: $rhythm * 2 auto 0;
+}
+
+.docs-footer .info-note {
+  margin-bottom: $rhythm * 0.5;
+}
