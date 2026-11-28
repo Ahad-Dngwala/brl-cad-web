@@ -15,7 +15,7 @@ export const NAVIGATION_DATA: ConstantData[] = [
   { title: <Translation>{(t) => t('NAVIGATION.DOWNLOAD')}</Translation>, value: '/download/' },
   { title: <Translation>{(t) => t('NAVIGATION.NEWS')}</Translation>, value: '/news/' },
   { title: <Translation>{(t) => t('NAVIGATION.ABOUT')}</Translation>, value: '/about/' },
-  { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: 'https://brlcad.org/docs/' },
+  { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: '/docs/' },
   { title: <Translation>{(t) => t('NAVIGATION.SUPPORT')}</Translation>, value: '/support/' },
   { title: <Translation>{(t) => t('NAVIGATION.GALLERY')}</Translation>, value: '/gallery/' },
   // TODO: OGV is not deployed yet, restore this link once it is
@@ -54,7 +54,9 @@ export const LINKS = {
   WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',
   OGV_LINK: 'https://ogv-five.vercel.app/',
   // Served by brlcad.org itself, outside this site
-  DOCS: 'https://brlcad.org/docs/',
+  DOCS: '/docs/',
+  // The generated documentation and its search index stay on Apache
+  DOCS_FILES: 'https://brlcad.org/docs/',
   // The release files stay on Apache; only the page moved into this site
   DOWNLOAD_FILES: 'https://brlcad.org/download/',
   DOCS_HTML: 'https://brlcad.org/docs/html/',

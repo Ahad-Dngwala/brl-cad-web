@@ -393,5 +393,79 @@
     },
     "SIZE": "{{size}} MB",
     "HELP": "Need help? Read the <docs>documentation</docs> or <support>ask the community</support>."
+  },
+  "DOCS_PAGE": {
+    "TITLE": "Documentation",
+    "EYEBROW": "Learn · Build · Explore",
+    "HEADING": "From your first solid to a custom geometry application.",
+    "LEAD": "Find the guides, examples, and reference you need to build with BRL-CAD.",
+    "SEARCH_JUMP": "Search all documentation",
+    "START": {
+      "TITLE": "Choose your starting point",
+      "MODEL": {
+        "STEP": "New to BRL-CAD",
+        "TITLE": "Make your first model",
+        "DESCRIPTION": "Start with a sphere, learn the modeling tools, and work through a complete sequence of practical lessons.",
+        "LINK": "Start the first lesson"
+      },
+      "FUNDAMENTALS": {
+        "STEP": "The bigger picture",
+        "TITLE": "Learn the fundamentals",
+        "DESCRIPTION": "Explore the modeling approach, ray tracing, geometry conversion, and a complete tutorial series.",
+        "LINK": "Open the tutorial series"
+      },
+      "DEVELOP": {
+        "STEP": "For builders",
+        "TITLE": "Develop with BRL-CAD",
+        "DESCRIPTION": "Understand the architecture, work with geometry libraries, or contribute your first improvement.",
+        "LINK": "Read the developer guide"
+      }
+    },
+    "TOPICS": {
+      "TITLE": "Explore by topic",
+      "tutorials": { "TITLE": "Tutorials", "DESCRIPTION": "Step-by-step modeling lessons" },
+      "guides": { "TITLE": "Guides & articles", "DESCRIPTION": "Tools, techniques, and workflows" },
+      "modeling": { "TITLE": "Modeling commands", "DESCRIPTION": "MGED and GED reference" },
+      "commands": { "TITLE": "Command-line tools", "DESCRIPTION": "Conversion, rendering, and utilities" },
+      "developers": { "TITLE": "Developer guides", "DESCRIPTION": "Architecture and contributing" },
+      "libraries": { "TITLE": "Library reference", "DESCRIPTION": "Programming interfaces" },
+      "formats": { "TITLE": "File formats", "DESCRIPTION": "Geometry and data specifications" },
+      "books": { "TITLE": "Books", "DESCRIPTION": "Long-form tutorials and handbooks" }
+    },
+    "CATEGORIES": {
+      "tutorials": "Tutorials",
+      "guides": "Guides & articles",
+      "books": "Books",
+      "modeling": "Modeling commands",
+      "commands": "Command-line tools",
+      "developers": "Developer guides",
+      "libraries": "Library reference",
+      "formats": "File formats",
+      "presentations": "Presentations",
+      "overview": "Project overview"
+    },
+    "SEARCH": {
+      "TITLE": "Find a document",
+      "CATALOG": "Browse the complete catalog",
+      "QUERY": "Search documentation",
+      "PLACEHOLDER": "Try “ray tracing”, “brep”, or “mged”",
+      "TOPIC": "Topic",
+      "ALL_TOPICS": "All topics",
+      "LANGUAGE": "Language",
+      "ALL_LANGUAGES": "All languages",
+      "LOADING": "Loading the documentation catalog…",
+      "FAILED": "Search is temporarily unavailable. Browse the complete catalog or use the topic links above.",
+      "EMPTY": "No documents found. Try a command name, a broader phrase, or another language.",
+      "COUNT_one": "{{count}} document · showing {{showing}}",
+      "COUNT_other": "{{count}} documents · showing {{showing}}",
+      "MORE": "Show more documents",
+      "TEMPLATE": "Authoring template"
+    },
+    "FOOTER": {
+      "ABOUT": "Documentation from the BRL-CAD source tree. Translated editions are included where available.",
+      "MANIFEST": "Source snapshot & build details",
+      "BUILD": "Rebuild this documentation",
+      "HELP": "Get help"
+    }
   }
 }
