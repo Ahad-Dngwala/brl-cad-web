@@ -20,6 +20,7 @@ const About: NextPage = () => {
     <>
       <Head>
         <title>{`${t('ABOUT_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('ABOUT_PAGE.META')} />
       </Head>
       <PageHeader title={t('ABOUT_PAGE.TITLE')} />
       <div className="info-page">

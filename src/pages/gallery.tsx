@@ -53,6 +53,7 @@ const Gallery: NextPage = () => {
     <>
       <Head>
         <title>{`${t('GALLERY_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('GALLERY_PAGE.META')} />
       </Head>
       <div className="gallery">
         <section className="gallery-hero gallery-wrap" aria-labelledby="gallery-title">

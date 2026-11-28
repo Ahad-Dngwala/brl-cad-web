@@ -80,6 +80,18 @@ footer {
     }
   }
 
+  .footer-news {
+    @include flex($direction: column, $alignItems: center);
+    gap: $rhythm;
+    margin: $rhythm * 3 auto;
+    padding: 0 $rhythm * 2;
+    text-align: center;
+
+    p {
+      @include font($fontSize: 15px, $color: var(--dark-grey));
+    }
+  }
+
   .footer-practices {
     @include flex();
     margin: 0 auto;

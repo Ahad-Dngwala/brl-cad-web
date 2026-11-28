@@ -49,9 +49,9 @@ export const SOCIAL_DATA = (t: TFunction): (ConstantData & { label: string })[] 
 
 export const LINKS = {
   DOWNLOAD: '/download/',
+  ABOUT: '/about/',
   IRC_LINK: 'https://brlcad.zulipchat.com/',
   LEARN_MORE_PDF: 'https://brlcad.org/HACKING_BRL-CAD.pdf',
-  WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',
   OGV_LINK: 'https://ogv-five.vercel.app/',
   // Served by brlcad.org itself, outside this site
   DOCS: '/docs/',
@@ -71,6 +71,7 @@ export const LINKS = {
   ZULIP_ANNOUNCE: 'https://brlcad.zulipchat.com/#narrow/channel/104061-announce',
   ZULIP_GSOC: 'https://brlcad.zulipchat.com/#narrow/channel/111975-Google-Summer-of-Code',
   ZULIP_INVITE: 'mailto:devs@brlcad.org?subject=BRL-CAD%20Zulip%20invitation',
+  NEWS_LIST: 'https://lists.sourceforge.net/lists/listinfo/brlcad-news',
   MAILING_LIST: 'https://sourceforge.net/p/brlcad/mailman/brlcad-users/',
   FACEBOOK: 'https://www.facebook.com/BRL-CAD-387112738872/',
 };
@@ -173,6 +174,6 @@ export const particleOptions: RecursivePartial<IOptions> = {
 export const classNames = (...classes: (string | boolean | undefined)[]) => classes.filter(Boolean).join(' ');
 
 export const BEST_PRACTICES = {
-  HREF: 'https://bestpractices.coreinfrastructure.org/projects/66',
-  IMAGE: 'https://bestpractices.coreinfrastructure.org/projects/66/badge',
+  HREF: 'https://www.bestpractices.dev/en/projects/66',
+  IMAGE: 'https://www.bestpractices.dev/projects/66/badge',
 };

@@ -17,6 +17,7 @@ const News: NextPage = () => {
     <>
       <Head>
         <title>{`${t('NEWS_PAGE.TITLE')} | ${t('TITLE')}`}</title>
+        <meta name="description" key="description" content={t('NEWS_PAGE.META')} />
       </Head>
       <PageHeader title={t('NEWS_PAGE.TITLE')} />
       <div className="info-page">

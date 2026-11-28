@@ -47,7 +47,7 @@
     "HIGHLIGHT_3": {
       "TITLE": "Since 1979",
       "DESCRIPTION": "Mike Muuss began the initial architecture and design of BRL-CAD back in 1979. Development as a unified package began in 1983. The first public release was made in 1984. BRL-CAD became an open source project on 21 December 2004.",
-      "BUTTON": "Learn More..."
+      "BUTTON": "Read our history"
     },
     "HIGHLIGHT_4": {
       "TITLE": "Free & Open",
@@ -92,11 +92,16 @@
   "FOOTER": {
     "TITLE": "BRL-CAD © {{year}}",
     "DESCRIPTION": "All trademarks referenced herein are the properties of their respective owners. This site is not sponsored, endorsed, or run by the U.S. Government.",
+    "NEWS": {
+      "DESCRIPTION": "Get release announcements by email.",
+      "SUBSCRIBE": "Subscribe to the mailing list"
+    },
+    "BEST_PRACTICES": "OpenSSF Best Practices badge",
     "SOCIAL": {
       "FACEBOOK": "Follow us on Facebook",
       "LINKEDIN": "Follow us on LinkedIn",
       "TWITTER": "Follow us on Twitter",
-      "YOUTUBE": "Subscribe BRL-CAD on Youtube"
+      "YOUTUBE": "Find BRL-CAD on YouTube"
     }
   },
   "OGV": {
@@ -144,6 +149,7 @@
   },
   "ABOUT_PAGE": {
     "TITLE": "About",
+    "META": "Learn what BRL-CAD offers for solid modeling, geometric analysis, and programmable geometry, then find a practical place to begin.",
     "EYEBROW": "About BRL-CAD",
     "HEADING": "Model solids. Understand geometry.",
     "LEAD": "BRL-CAD is an open-source solid modeling system for creating 3D geometry, analyzing models, and building geometry tools.",
@@ -180,6 +186,7 @@
   },
   "NEWS_PAGE": {
     "TITLE": "News",
+    "META": "BRL-CAD release highlights, website updates, development activity, and public community announcements. No social-media account needed.",
     "EYEBROW": "Project updates",
     "LEAD": "Release highlights and updates from BRL-CAD. Read here without a social-media account.",
     "RELEASE_NEWS": "Release news",
@@ -213,6 +220,7 @@
   },
   "SUPPORT_PAGE": {
     "TITLE": "Support",
+    "META": "Read BRL-CAD's public Zulip discussions without an account, log in to participate, or browse documentation and discussion archives.",
     "EYEBROW": "Community support",
     "HEADING": "Get help.",
     "LEAD": "Ask the community about modeling, installation, builds, or your next idea.",
@@ -259,6 +267,7 @@
   },
   "GALLERY_PAGE": {
     "TITLE": "Gallery",
+    "META": "Explore real BRL-CAD models, procedural geometry, ray-traced imagery and geometric analysis. A curated gallery with sources and techniques.",
     "EYEBROW": "BRL-CAD / Gallery",
     "HEADING": "Beyond<br/>the surface.",
     "DECK": "Solid geometry. Remarkable imagery.",
@@ -344,6 +353,7 @@
   },
   "SOURCE_PAGE": {
     "TITLE": "Source Code",
+    "META": "Browse, clone, and build BRL-CAD from the project's primary source repositories.",
     "EYEBROW": "Open source, all the way down",
     "HEADING": "Read it. Build it. Make it better.",
     "LEAD": "Browse the code, explore its history, and build BRL-CAD from source. The primary repositories are publicly readable without an account.",
@@ -378,6 +388,7 @@
   },
   "DOWNLOAD_PAGE": {
     "TITLE": "Downloads",
+    "META": "Download BRL-CAD source code and installers for available releases, organized by version and platform.",
     "EYEBROW": "Get BRL-CAD",
     "HEADING": "Download BRL-CAD.",
     "LEAD": "Choose an installer for your platform, or download source code to build BRL-CAD yourself. Available files are grouped by release, newest first.",
@@ -396,6 +407,7 @@
   },
   "DOCS_PAGE": {
     "TITLE": "Documentation",
+    "META": "Learn BRL-CAD with tutorials, practical guides, command references, developer documentation, and translated editions.",
     "EYEBROW": "Learn · Build · Explore",
     "HEADING": "From your first solid to a custom geometry application.",
     "LEAD": "Find the guides, examples, and reference you need to build with BRL-CAD.",
