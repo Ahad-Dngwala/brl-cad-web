@@ -8,3 +8,4 @@ export { InfoCard } from './InfoCard';
 export { InfoIntro } from './InfoIntro';
 export { Modal } from './Modal';
 export { PageHeader } from './PageHeader';
+export { ParticlesBackground } from './ParticlesBackground';
