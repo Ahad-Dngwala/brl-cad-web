@@ -12,7 +12,7 @@ export interface ConstantData {
 }
 
 export const NAVIGATION_DATA: ConstantData[] = [
-  { title: <Translation>{(t) => t('NAVIGATION.DOWNLOAD')}</Translation>, value: 'https://brlcad.org/download/' },
+  { title: <Translation>{(t) => t('NAVIGATION.DOWNLOAD')}</Translation>, value: '/download/' },
   { title: <Translation>{(t) => t('NAVIGATION.NEWS')}</Translation>, value: '/news/' },
   { title: <Translation>{(t) => t('NAVIGATION.ABOUT')}</Translation>, value: '/about/' },
   { title: <Translation>{(t) => t('NAVIGATION.DOCS')}</Translation>, value: 'https://brlcad.org/docs/' },
@@ -48,18 +48,20 @@ export const SOCIAL_DATA = (t: TFunction): (ConstantData & { label: string })[] 
 ];
 
 export const LINKS = {
+  DOWNLOAD: '/download/',
   IRC_LINK: 'https://brlcad.zulipchat.com/',
   LEARN_MORE_PDF: 'https://brlcad.org/HACKING_BRL-CAD.pdf',
   WIKIPEDIA: 'https://en.wikipedia.org/wiki/BRL-CAD',
   OGV_LINK: 'https://ogv-five.vercel.app/',
   // Served by brlcad.org itself, outside this site
   DOCS: 'https://brlcad.org/docs/',
+  // The release files stay on Apache; only the page moved into this site
+  DOWNLOAD_FILES: 'https://brlcad.org/download/',
   DOCS_HTML: 'https://brlcad.org/docs/html/',
   GIT_BRLCAD: 'https://git.brlcad.org/BRL-CAD/brlcad',
   GIT_BEXT: 'https://git.brlcad.org/BRL-CAD/bext',
   GIT_INSTALL: 'https://git.brlcad.org/BRL-CAD/brlcad/src/branch/main/INSTALL',
   GIT_ALL: 'https://git.brlcad.org/BRL-CAD',
-  DOWNLOAD: 'https://brlcad.org/download/',
   RELEASE_TAGS: 'https://git.brlcad.org/BRL-CAD/brlcad/tags',
   DEVELOPMENT: 'https://git.brlcad.org/BRL-CAD/brlcad/commits/branch/main',
   ZULIP_LOGIN: 'https://brlcad.zulipchat.com/login/',

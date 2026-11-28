@@ -375,5 +375,23 @@
       "DOWNLOADS": "Release downloads",
       "ALL": "All repositories"
     }
+  },
+  "DOWNLOAD_PAGE": {
+    "TITLE": "Downloads",
+    "EYEBROW": "Get BRL-CAD",
+    "HEADING": "Download BRL-CAD.",
+    "LEAD": "Choose an installer for your platform, or download source code to build BRL-CAD yourself. Available files are grouped by release, newest first.",
+    "SOURCE": "For development repositories and clone instructions, visit the <source>source code page</source>.",
+    "JUMP": "Jump to release:",
+    "RELEASE": "Release {{version}}",
+    "LATEST": "Latest",
+    "NOTES": "Release notes",
+    "COLUMNS": {
+      "FILE": "Download",
+      "PLATFORM": "Platform",
+      "SIZE": "Size"
+    },
+    "SIZE": "{{size}} MB",
+    "HELP": "Need help? Read the <docs>documentation</docs> or <support>ask the community</support>."
   }
 }
