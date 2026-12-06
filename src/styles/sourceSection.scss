@@ -69,10 +69,10 @@
   }
 }
 
-// A terminal window, dark in both themes
+// A terminal window powered by theme tokens
 .source-terminal {
   margin: 0;
-  background: #161616;
+  background: var(--terminal-bg);
   border-radius: radius(1);
   box-shadow: 0 20px 45px var(--black-30);
   overflow: hidden;
@@ -80,14 +80,14 @@
   &-bar {
     @include flex($alignItems: center);
     gap: $rhythm * 0.5;
-    background: #262626;
+    background: var(--terminal-bar-bg);
     padding: $rhythm * 0.75 $rhythm;
 
     span {
       width: $rhythm;
       height: $rhythm;
       border-radius: 50%;
-      background: #555555;
+      background: var(--terminal-dot);
 
       &:first-child {
         background: var(--primary-color);
@@ -102,7 +102,7 @@
   }
 
   code {
-    @include font($fontSize: 14px, $lineHeight: 1.7, $color: #EDEDED);
+    @include font($fontSize: 14px, $lineHeight: 1.7, $color: var(--terminal-text));
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     white-space: pre;
   }

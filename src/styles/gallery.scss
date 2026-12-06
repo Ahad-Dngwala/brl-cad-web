@@ -241,10 +241,10 @@ body.has-gallery-viewer {
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(#FFFFFF, 0.42);
+  border: 1px solid var(--gallery-enlarge-border);
   border-radius: 50%;
-  background: rgba(12, 14, 18, 0.85);
-  color: #FFFFFF;
+  background: var(--gallery-enlarge-bg);
+  color: var(--white);
   font-size: 20px;
 }
 
@@ -619,7 +619,7 @@ body.has-gallery-viewer {
   }
 
   &::backdrop {
-    background: rgba($black, 0.87);
+    background: var(--lightbox-backdrop, rgba(0, 0, 0, 0.87));
   }
 
   @include tablet {

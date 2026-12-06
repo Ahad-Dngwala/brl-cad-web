@@ -151,7 +151,7 @@
 // Shell commands: keep each line intact and let long ones scroll sideways
 .info-code {
   background: var(--band-bg);
-  color: #F2F2F2;
+  color: var(--band-text);
   border-left: 3px solid var(--primary-color);
   padding: $rhythm * 1.5 $rhythm * 2;
   margin-bottom: $rhythm * 1.5;
