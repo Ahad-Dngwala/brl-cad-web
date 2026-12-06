@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { useTranslation } from 'react-i18next';
 
 import {
-  AboutUs, Features, GetInvolved, Highlights, Information,
+  Features, GetInvolved, Highlights, Information,
   Main, SourceSection,
 } from '../components';
 
@@ -19,7 +19,6 @@ const Home: NextPage = () => {
       <Features />
       <Information />
       <Highlights />
-      <AboutUs />
       <SourceSection />
       <GetInvolved />
     </>

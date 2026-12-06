@@ -26,6 +26,9 @@ export const SourceSection: React.FC = () => {
             <Button elementType="a" href="/source/" className="brl-button--small brl-button--reverse">
               {t('PROJECT.BUTTON')}
             </Button>
+            <Link className="source-section-link" href={LINKS.ABOUT}>
+              {t('PROJECT.ABOUT')} <span aria-hidden="true">&rarr;</span>
+            </Link>
             <Link className="source-section-link" href={LINKS.GIT_BRLCAD}>
               {t('PROJECT.BROWSE')} <span aria-hidden="true">&rarr;</span>
             </Link>

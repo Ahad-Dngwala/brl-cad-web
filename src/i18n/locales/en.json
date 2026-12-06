@@ -82,6 +82,7 @@
     "TITLE": "Read it. Build it. Make it better.",
     "DESCRIPTION": "Browse the code, explore its history, and build BRL-CAD yourself. The primary repositories are publicly readable without an account.",
     "BUTTON": "Build from source",
+    "ABOUT": "About BRL-CAD",
     "BROWSE": "Browse the code",
     "TERMINAL": "Commands to clone and build BRL-CAD"
   },
