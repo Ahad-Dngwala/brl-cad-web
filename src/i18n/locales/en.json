@@ -8,7 +8,8 @@
     "SUPPORT": "Support",
     "GALLERY": "Gallery",
     "OGV": "OGV",
-    "TOGGLE_THEME": "Toggle dark theme"
+    "TOGGLE_THEME": "Toggle dark theme",
+    "TOGGLE_MENU": "Toggle navigation menu"
   },
   "MAIN": {
     "TITLE": "<1>BRL</1><1>-</1><1>CAD</1>",
