@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import {
   instant3DFileConversion, instant3DPreview, interactive3DViewer,
 } from '../assets/images';
-import { HowToUseOGV } from '../components';
+import { HowToUseOGV } from '../components/HowToUseOGV';
 import {
   // Button,
   FAQ, HighlightBlock, PageHeader,
