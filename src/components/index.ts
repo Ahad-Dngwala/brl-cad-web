@@ -7,4 +7,5 @@ export { Information } from './Information';
 export { Layout } from './Layout';
 export { Main } from './Main';
 export { Navigation } from './Navigation';
+export { Showcase } from './Showcase';
 export { SourceSection } from './SourceSection';

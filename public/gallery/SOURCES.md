@@ -37,9 +37,11 @@ Primary source repository:
   deliberately omitted.
 - Shaded, surface-normal, edge, and surface-coordinate views come from
   [BRL-CAD Renderer Showcase](../docs/html/articles/renderer_showcase.html).
-  They use the same model and saved view. The almost-white depth snapshot and
-  deliberately low-sample photon-map snapshot were omitted in favor of views
-  with a clear visual result.
+  They use the same model and saved view (`db/cornell.rt`); `edges.webp` was
+  regenerated with BRL-CAD 7.46.0 `rtedge` after its perspective-ray fix while
+  `source-hashes.json` retains the unchanged `bc130e1e` documentation PNG
+  hashes. The almost-white depth snapshot and deliberately low-sample
+  photon-map snapshot were omitted in favor of views with a clear visual result.
 
 BRL-CAD's [COPYING](https://git.brlcad.org/BRL-CAD/brlcad/src/commit/bc130e1e7a9f179fe95fb42cde1a7d3becb512df/COPYING)
 states that documentation in `doc/` is provided under the BSD Documentation
