@@ -14,15 +14,18 @@
   height: calc(100% - $rhythm * 2);
 
   &-header {
-    position: relative;
+    @include flex($alignItems: center, $justifyContent: space-between);
+    gap: $rhythm;
+    padding: $rhythm;
     border-bottom: 1px solid var(--border-primary);
 
     h1 {
       @include flex($alignItems: center, $justifyContent: center);
       @include font($fontSize: 28px, $fontWeight: normal, $color: var(--dark-grey));
-      height: $rhythm * 5;
+      flex: 1;
+      min-height: $rhythm * 3;
       text-align: center;
-      padding: $rhythm;
+      margin: 0;
 
       @include tablet-medium {
         @include font($fontSize: 20px);
@@ -30,12 +33,10 @@
     }
 
     button {
-      position: absolute;
+      flex-shrink: 0;
       width: $rhythm * 3;
       height: $rhythm * 3;
       padding: 0;
-      right: $rhythm;
-      top: $rhythm;
     }
   }
 
