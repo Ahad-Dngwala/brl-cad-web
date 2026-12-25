@@ -242,12 +242,12 @@ export const Showcase: React.FC = () => {
 
                 <div className="showcase-controls">
                   <div className="showcase-slider-row">
-                    <label htmlFor={sliderId} className="showcase-slider-label">
-                      Divider position{' '}
-                      <output htmlFor={sliderId} className="showcase-output">
+                    <div className="showcase-slider-header">
+                      <label htmlFor={sliderId}>Divider position</label>
+                      <output htmlFor={sliderId} className="showcase-output" aria-hidden="true">
                         {split}% Shaded / {100 - split}% Edges
                       </output>
-                    </label>
+                    </div>
                     <input
                       id={sliderId}
                       type="range"
