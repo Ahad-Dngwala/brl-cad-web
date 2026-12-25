@@ -203,7 +203,7 @@ export const Showcase: React.FC = () => {
                       sizes="(max-width: 906px) 100vw, 500px"
                       className="showcase-img showcase-img--base"
                       draggable={false}
-                      loading="eager"
+                      loading="lazy"
                     />
                     <div
                       className="showcase-split-overlay"
@@ -215,7 +215,7 @@ export const Showcase: React.FC = () => {
                         sizes="(max-width: 906px) 100vw, 500px"
                         className="showcase-img showcase-img--overlay"
                         draggable={false}
-                        loading="eager"
+                        loading="lazy"
                       />
                     </div>
 
