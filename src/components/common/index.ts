@@ -1,4 +1,3 @@
-export { AboutBlock } from './AboutBlock';
 export { BrlLogo } from './BrlLogo';
 export { Button } from './Button';
 export { FAQ } from './FAQ';

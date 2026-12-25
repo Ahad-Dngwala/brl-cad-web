@@ -3,10 +3,6 @@ import type { TFunction } from 'i18next';
 import React, { ReactElement } from 'react';
 import { Translation } from 'react-i18next';
 
-import {
-  about1, about3, about4, since1979,
-} from './assets/images';
-
 export interface ConstantData {
   title: string | ReactElement;
   value: string;
@@ -86,33 +82,6 @@ export const releaseNotesLink = (version: string) => `https://git.brlcad.org/BRL
 export const formatDate = (date: string) => new Date(date).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
-
-export const ABOUT_US = (t: TFunction) => [
-  {
-    image: about1,
-    title: t('ABOUT.ABOUT_1.TITLE'),
-    fullTitle: t('ABOUT.ABOUT_1.FULL_TITLE'),
-    description: 'ABOUT.ABOUT_1.DESCRIPTION',
-  },
-  {
-    image: since1979,
-    title: t('ABOUT.ABOUT_2.TITLE'),
-    fullTitle: t('ABOUT.ABOUT_2.FULL_TITLE'),
-    description: 'ABOUT.ABOUT_2.DESCRIPTION',
-  },
-  {
-    image: about3,
-    title: t('ABOUT.ABOUT_3.TITLE'),
-    fullTitle: t('ABOUT.ABOUT_3.FULL_TITLE'),
-    description: 'ABOUT.ABOUT_3.DESCRIPTION',
-  },
-  {
-    image: about4,
-    title: t('ABOUT.ABOUT_4.TITLE'),
-    fullTitle: t('ABOUT.ABOUT_4.FULL_TITLE'),
-    description: 'ABOUT.ABOUT_4.DESCRIPTION',
-  },
-];
 
 export const particleOptions: ISourceOptions = {
   fpsLimit: 120,
