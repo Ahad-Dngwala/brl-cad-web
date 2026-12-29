@@ -13,33 +13,41 @@ type ExampleId = 'split' | 'modes';
 
 const { renderModes }: { renderModes: RenderMode[] } = gallery;
 
-const EXAMPLES: { id: ExampleId; label: string; subtitle: string }[] = [
-  { id: 'split', label: 'Split comparison', subtitle: 'rt -l0 vs rtedge' },
-  { id: 'modes', label: 'Mode inspector', subtitle: '4 raytrace modes' },
+const EXAMPLES: { id: ExampleId; labelKey: string; subtitleKey: string }[] = [
+  {
+    id: 'split',
+    labelKey: 'SHOWCASE.EXAMPLES.SPLIT.LABEL',
+    subtitleKey: 'SHOWCASE.EXAMPLES.SPLIT.SUBTITLE',
+  },
+  {
+    id: 'modes',
+    labelKey: 'SHOWCASE.EXAMPLES.MODES.LABEL',
+    subtitleKey: 'SHOWCASE.EXAMPLES.MODES.SUBTITLE',
+  },
 ];
 
 const ABOUT_TOPICS = [
   {
     id: 'why',
-    label: 'Why Develop BRL-CAD?',
+    labelKey: 'SHOWCASE.ABOUT_TOPICS.WHY',
     modalTitleKey: 'ABOUT.ABOUT_1.FULL_TITLE',
     modalBodyKey: 'ABOUT.ABOUT_1.DESCRIPTION',
   },
   {
     id: 'history',
-    label: 'History & Vision',
+    labelKey: 'SHOWCASE.ABOUT_TOPICS.HISTORY',
     modalTitleKey: 'ABOUT.ABOUT_2.FULL_TITLE',
     modalBodyKey: 'ABOUT.ABOUT_2.DESCRIPTION',
   },
   {
     id: 'strengths',
-    label: 'Key Strengths',
+    labelKey: 'SHOWCASE.ABOUT_TOPICS.STRENGTHS',
     modalTitleKey: 'ABOUT.ABOUT_3.FULL_TITLE',
     modalBodyKey: 'ABOUT.ABOUT_3.DESCRIPTION',
   },
   {
     id: 'contribute',
-    label: 'Want to Contribute?',
+    labelKey: 'SHOWCASE.ABOUT_TOPICS.CONTRIBUTE',
     modalTitleKey: 'ABOUT.ABOUT_4.FULL_TITLE',
     modalBodyKey: 'ABOUT.ABOUT_4.DESCRIPTION',
   },
@@ -154,7 +162,7 @@ export const Showcase: React.FC = () => {
             <div
               className="showcase-examples"
               role="tablist"
-              aria-label="Choose interactive showcase example"
+              aria-label={t('SHOWCASE.EXAMPLES_LABEL')}
             >
               {EXAMPLES.map((example, idx) => {
                 const isActive = example.id === activeExample;
@@ -174,8 +182,8 @@ export const Showcase: React.FC = () => {
                     onClick={() => setActiveExample(example.id)}
                     onKeyDown={(event) => handleExampleKeyDown(idx, event)}
                   >
-                    <span>{example.label}</span>
-                    <small>{example.subtitle}</small>
+                    <span>{t(example.labelKey)}</span>
+                    <small>{t(example.subtitleKey)}</small>
                   </button>
                 );
               })}
@@ -230,12 +238,12 @@ export const Showcase: React.FC = () => {
                     <span
                       className={`showcase-badge showcase-badge--left${split <= 8 ? ' showcase-badge--muted' : ''}`}
                     >
-                      Shaded <code>rt -l0</code>
+                      {t('SHOWCASE.BADGE_SHADED')} <code>rt -l0</code>
                     </span>
                     <span
                       className={`showcase-badge showcase-badge--right${split >= 92 ? ' showcase-badge--muted' : ''}`}
                     >
-                      Edges <code>rtedge</code>
+                      {t('SHOWCASE.BADGE_EDGES')} <code>rtedge</code>
                     </span>
                   </div>
                 </div>
@@ -243,9 +251,9 @@ export const Showcase: React.FC = () => {
                 <div className="showcase-controls">
                   <div className="showcase-slider-row">
                     <div className="showcase-slider-header">
-                      <label htmlFor={sliderId}>Divider position</label>
+                      <label htmlFor={sliderId}>{t('SHOWCASE.SLIDER_LABEL')}</label>
                       <output htmlFor={sliderId} className="showcase-output" aria-hidden="true">
-                        {split}% Shaded / {100 - split}% Edges
+                        {t('SHOWCASE.SLIDER_OUTPUT', { shaded: split, edges: 100 - split })}
                       </output>
                     </div>
                     <input
@@ -255,7 +263,10 @@ export const Showcase: React.FC = () => {
                       max={100}
                       step={1}
                       value={split}
-                      aria-valuetext={`${split}% Shaded, ${100 - split}% Edges`}
+                      aria-valuetext={t('SHOWCASE.SLIDER_VALUE_TEXT', {
+                        shaded: split,
+                        edges: 100 - split,
+                      })}
                       style={{ '--control-value': String(split) } as React.CSSProperties}
                       className="showcase-range"
                       onChange={(event) => {
@@ -268,7 +279,7 @@ export const Showcase: React.FC = () => {
                   <div
                     className="showcase-presets"
                     role="group"
-                    aria-label="Comparison divider presets"
+                    aria-label={t('SHOWCASE.PRESETS_LABEL')}
                   >
                     <button
                       type="button"
@@ -276,7 +287,7 @@ export const Showcase: React.FC = () => {
                       aria-pressed={split === 100}
                       onClick={() => applyPreset(100)}
                     >
-                      Shaded (100%)
+                      {t('SHOWCASE.PRESETS.SHADED')}
                     </button>
                     <button
                       type="button"
@@ -284,7 +295,7 @@ export const Showcase: React.FC = () => {
                       aria-pressed={split === 50}
                       onClick={() => applyPreset(50)}
                     >
-                      50 / 50 Split
+                      {t('SHOWCASE.PRESETS.SPLIT')}
                     </button>
                     <button
                       type="button"
@@ -292,7 +303,7 @@ export const Showcase: React.FC = () => {
                       aria-pressed={split === 0}
                       onClick={() => applyPreset(0)}
                     >
-                      Edges (100%)
+                      {t('SHOWCASE.PRESETS.EDGES')}
                     </button>
                   </div>
                 </div>
@@ -362,30 +373,25 @@ export const Showcase: React.FC = () => {
 
             <noscript>
               <p className="showcase-noscript">
-                Static 50 / 50 comparison shown without JavaScript: Shaded (
-                <code>rt -l0</code>) on the left, Edges (<code>rtedge</code>) on the right. Enable
-                JavaScript for interactive slider controls and raytrace mode tabs.
+                <Trans i18nKey="SHOWCASE.NOSCRIPT" components={{ code: <code /> }} />
               </p>
             </noscript>
           </div>
 
           <div className="showcase-context">
-            <p className="showcase-eyebrow">Solid Geometry &amp; Ray Tracing</p>
-            <h2 id="showcase-heading">Cornell Box: Shaded, Edges &amp; Diagnostic Modes</h2>
+            <p className="showcase-eyebrow">{t('SHOWCASE.EYEBROW')}</p>
+            <h2 id="showcase-heading">{t('SHOWCASE.HEADING')}</h2>
             <p className="showcase-caption">
-              Compare lit surfaces (<code>rt -l0</code>) directly against pure geometric edge
-              silhouettes (<code>rtedge</code>) revealing the ceiling luminaire&apos;s beveled bezel
-              lines and the shadowed right-side block seam, or switch to the Mode Inspector to check
-              surface normals (<code>rt -l2</code>) and UV coordinates (<code>rt -l6</code>).
+              <Trans i18nKey="SHOWCASE.CAPTION" components={{ code: <code /> }} />
             </p>
 
             <div className="showcase-links">
-              <Link href="/gallery/#gallery-lab-title">Open Rendering Lab &rarr;</Link>
-              <Link href={LINKS.ABOUT}>Full About page &rarr;</Link>
+              <Link href="/gallery/#gallery-lab-title">{t('SHOWCASE.RENDERING_LAB_LINK')}</Link>
+              <Link href={LINKS.ABOUT}>{t('SHOWCASE.FULL_ABOUT_LINK')}</Link>
             </div>
 
             <div className="showcase-about">
-              <h3>About BRL-CAD</h3>
+              <h3>{t('SHOWCASE.ABOUT_HEADING')}</h3>
               <ul className="showcase-about-list">
                 {ABOUT_TOPICS.map((topic, idx) => (
                   <li key={topic.id}>
@@ -394,7 +400,7 @@ export const Showcase: React.FC = () => {
                       className="showcase-about-trigger"
                       onClick={() => setModalTopicIdx(idx)}
                     >
-                      {topic.label} <span aria-hidden="true">&rarr;</span>
+                      {t(topic.labelKey)} <span aria-hidden="true">&rarr;</span>
                     </button>
                   </li>
                 ))}
@@ -402,9 +408,9 @@ export const Showcase: React.FC = () => {
             </div>
 
             <p className="showcase-credits">
-              Credit: BRL-CAD documentation contributors &middot;{' '}
+              {t('SHOWCASE.CREDITS_PREFIX')} &middot;{' '}
               <a href={`${LINKS.DOCS_HTML}articles/renderer_showcase.html`}>
-                Renderer Showcase (BSD Documentation License)
+                {t('SHOWCASE.CREDITS_LINK')}
               </a>
             </p>
           </div>

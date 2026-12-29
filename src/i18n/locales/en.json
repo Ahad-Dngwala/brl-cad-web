@@ -78,6 +78,45 @@
       "DESCRIPTION": "<1>With BRL-CAD being a part of the open source community since 2004, contributors from all over the world are able to enhance the features and functions of the package in many different ways. In return, these contributors have had a unique opportunity to:</1><2><0>Join a team of passionate and talented contributors who share the common values of open source development. Open source emphasizes free redistribution; openly available source code; full, open participation; and nondescrimination against individuals, groups, technologies, or fields of interest. (To learn more, see http://opensource.org.)</0><0>Drive needed improvements in the open source software community's support for solid modeling and CAD software capabilities.</0><0>Experiment with new and state-of-the-art algorithms and ideas within the context of a fully open CAD system that is in production use and has an established user community.</0><0>Become a better developer. Whether you're a newbie or a seasoned developer with decades of experience, you can always work on a BRL-CAD project that is catered toward improving your abilities.</0><0>Become part of a legacy. Participate in a robust and historically significant open source project that goes all the way back to the days of the DEC PDP-11/70 and VAX-11/780.</0><0>Gain practical experience working on a real-world, large-scale software project.</0></2>"
     }
   },
+  "SHOWCASE": {
+    "EXAMPLES_LABEL": "Choose interactive showcase example",
+    "EXAMPLES": {
+      "SPLIT": {
+        "LABEL": "Split comparison",
+        "SUBTITLE": "rt -l0 vs rtedge"
+      },
+      "MODES": {
+        "LABEL": "Mode inspector",
+        "SUBTITLE": "4 raytrace modes"
+      }
+    },
+    "BADGE_SHADED": "Shaded",
+    "BADGE_EDGES": "Edges",
+    "SLIDER_LABEL": "Divider position",
+    "SLIDER_OUTPUT": "{{shaded}}% Shaded / {{edges}}% Edges",
+    "SLIDER_VALUE_TEXT": "{{shaded}}% Shaded, {{edges}}% Edges",
+    "PRESETS_LABEL": "Comparison divider presets",
+    "PRESETS": {
+      "SHADED": "Shaded (100%)",
+      "SPLIT": "50 / 50 Split",
+      "EDGES": "Edges (100%)"
+    },
+    "NOSCRIPT": "Static 50 / 50 comparison shown without JavaScript: Shaded (<code>rt -l0</code>) on the left, Edges (<code>rtedge</code>) on the right. Enable JavaScript for interactive slider controls and render mode controls.",
+    "EYEBROW": "Solid Geometry & Ray Tracing",
+    "HEADING": "Cornell Box: Shaded, Edges & Diagnostic Modes",
+    "CAPTION": "Compare lit surfaces (<code>rt -l0</code>) directly against pure geometric edge silhouettes (<code>rtedge</code>) revealing the ceiling luminaire's beveled bezel lines and the shadowed right-side block seam, or switch to the Mode Inspector to check surface normals (<code>rt -l2</code>) and UV coordinates (<code>rt -l6</code>).",
+    "RENDERING_LAB_LINK": "Open Rendering Lab →",
+    "FULL_ABOUT_LINK": "Full About page →",
+    "ABOUT_HEADING": "About BRL-CAD",
+    "ABOUT_TOPICS": {
+      "WHY": "Why Develop BRL-CAD?",
+      "HISTORY": "History & Vision",
+      "STRENGTHS": "Key Strengths",
+      "CONTRIBUTE": "Want to Contribute?"
+    },
+    "CREDITS_PREFIX": "Credit: BRL-CAD documentation contributors",
+    "CREDITS_LINK": "Renderer Showcase (BSD Documentation License)"
+  },
   "PROJECT": {
     "EYEBROW": "Open source since 2004",
     "TITLE": "Read it. Build it. Make it better.",
