@@ -37,35 +37,62 @@ export const ParticlesBackground: React.FC = () => {
   const [runtime, setRuntime] = useState<ParticlesRuntime | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
-
+    const mediaQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let active = true;
-    const load = () => {
-      getParticlesRuntime()
-        .then((mod) => {
-          if (active) setRuntime(mod);
-        })
-        .catch(() => {
-          // Decorative canvas failure must never break page rendering
-        });
-    };
+    let interacted = false;
 
     const events: ('pointerdown' | 'keydown' | 'scroll')[] = [
       'pointerdown',
       'keydown',
       'scroll',
     ];
-    const onFirstInteraction = () => {
-      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
-      load();
+
+    const load = () => {
+      getParticlesRuntime()
+        .then((mod) => {
+          if (active && !mediaQuery?.matches) setRuntime(mod);
+        })
+        .catch(() => {
+          // Decorative canvas failure must never break page rendering
+        });
     };
-    events.forEach((ev) => {
-      window.addEventListener(ev, onFirstInteraction, { once: true, passive: true });
-    });
+
+    const onFirstInteraction = () => {
+      interacted = true;
+      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
+      if (!mediaQuery?.matches) load();
+    };
+
+    const detachInteraction = () => {
+      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
+    };
+
+    const attachInteraction = () => {
+      events.forEach((ev) => {
+        window.addEventListener(ev, onFirstInteraction, { once: true, passive: true });
+      });
+    };
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        detachInteraction();
+        setRuntime(null);
+      } else if (interacted) {
+        load();
+      } else {
+        attachInteraction();
+      }
+    };
+
+    if (!mediaQuery?.matches) {
+      attachInteraction();
+    }
+    mediaQuery?.addEventListener('change', onMotionChange);
 
     return () => {
       active = false;
-      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
+      detachInteraction();
+      mediaQuery?.removeEventListener('change', onMotionChange);
     };
   }, []);
 
