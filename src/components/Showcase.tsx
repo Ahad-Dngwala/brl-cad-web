@@ -7,7 +7,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { GALLERY_IMAGES } from '../assets/gallery';
 import gallery from '../gallery.json';
 import { Modal } from './common';
-import type { RenderMode } from './gallery';
+import { type RenderMode, RenderModeControls } from './gallery';
 
 type ExampleId = 'split' | 'modes';
 
@@ -52,7 +52,6 @@ export const Showcase: React.FC = () => {
   const sliderId = useId();
   const frameRef = useRef<HTMLDivElement | null>(null);
   const exampleTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const modeTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const [activeExample, setActiveExample] = useState<ExampleId>('split');
   const [split, setSplit] = useState(50);
@@ -120,29 +119,6 @@ export const Showcase: React.FC = () => {
       event.preventDefault();
       setActiveExample(EXAMPLES[nextIdx].id);
       exampleTabRefs.current[nextIdx]?.focus();
-    }
-  };
-
-  const handleModeKeyDown = (idx: number, event: React.KeyboardEvent<HTMLButtonElement>) => {
-    let nextIdx: number | null = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      nextIdx = (idx + 1) % renderModes.length;
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      nextIdx = (idx - 1 + renderModes.length) % renderModes.length;
-    } else if (event.key === 'Home') {
-      nextIdx = 0;
-    } else if (event.key === 'End') {
-      nextIdx = renderModes.length - 1;
-    }
-    if (nextIdx !== null) {
-      event.preventDefault();
-      const nextMode = renderModes[nextIdx];
-      setSelectedModeId(nextMode.id);
-      const btn = modeTabRefs.current[nextIdx];
-      if (btn) {
-        btn.focus();
-        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
     }
   };
 
@@ -305,12 +281,7 @@ export const Showcase: React.FC = () => {
                 className="showcase-figure"
               >
                 <div className="showcase-stage">
-                  <figure
-                    id={`showcase-mode-panel-${selectedMode.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`showcase-mode-tab-${selectedMode.id}`}
-                    className="showcase-mode-frame"
-                  >
+                  <figure className="showcase-mode-frame">
                     <Image
                       src={selectedAsset}
                       alt={selectedMode.alt}
@@ -321,34 +292,15 @@ export const Showcase: React.FC = () => {
                   </figure>
                 </div>
 
-                <div
-                  className="showcase-mode-tabs"
-                  role="tablist"
-                  aria-label="Inspect Cornell-box raytrace render modes"
-                >
-                  {renderModes.map((mode, idx) => {
-                    const isActive = mode.id === selectedMode.id;
-                    return (
-                      <button
-                        key={mode.id}
-                        ref={(el) => {
-                          modeTabRefs.current[idx] = el;
-                        }}
-                        id={`showcase-mode-tab-${mode.id}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-controls={`showcase-mode-panel-${mode.id}`}
-                        tabIndex={isActive ? 0 : -1}
-                        className={`showcase-mode-tab${isActive ? ' showcase-mode-tab--active' : ''}`}
-                        onClick={() => setSelectedModeId(mode.id)}
-                        onKeyDown={(event) => handleModeKeyDown(idx, event)}
-                      >
-                        {mode.title}
-                      </button>
-                    );
-                  })}
-                </div>
+                <RenderModeControls
+                  modes={renderModes}
+                  selectedId={selectedMode.id}
+                  onSelect={setSelectedModeId}
+                  controlsLabel={t('GALLERY_PAGE.LAB.CONTROLS_LABEL')}
+                  controlsClassName="showcase-mode-tabs"
+                  buttonClassName="showcase-mode-tab"
+                  activeButtonClassName="showcase-mode-tab--active"
+                />
 
                 <div className="showcase-mode-caption" aria-live="polite" aria-atomic="true">
                   <div className="showcase-mode-caption-head">

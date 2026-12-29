@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { GALLERY_IMAGES } from '../../assets/gallery';
+import { RenderModeControls } from './RenderModeControls';
 import { RenderMode } from './utils';
 
 interface IProps {
@@ -27,18 +28,13 @@ export const GalleryLab: React.FC<IProps> = ({ modes }) => {
           </div>
           <p>{t('GALLERY_PAGE.LAB.DESCRIPTION')}</p>
         </div>
-        <div className="gallery-mode-controls" role="group" aria-label={t('GALLERY_PAGE.LAB.CONTROLS_LABEL')}>
-          {modes.map((mode) => (
-            <button
-              key={mode.id}
-              type="button"
-              aria-pressed={mode.id === selected}
-              onClick={() => setSelected(mode.id)}
-            >
-              {mode.title}
-            </button>
-          ))}
-        </div>
+        <RenderModeControls
+          modes={modes}
+          selectedId={selected}
+          onSelect={setSelected}
+          controlsLabel={t('GALLERY_PAGE.LAB.CONTROLS_LABEL')}
+          controlsClassName="gallery-mode-controls"
+        />
         <div className="gallery-modes" aria-live="polite" aria-atomic="true">
           {modes.map((mode) => (
             <figure key={mode.id} className="gallery-mode" hidden={mode.id !== selected}>
