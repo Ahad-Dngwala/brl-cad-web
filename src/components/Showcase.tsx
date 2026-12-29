@@ -361,6 +361,7 @@ export const Showcase: React.FC = () => {
             )}
 
             <noscript>
+              <style>{'.showcase-examples,.showcase-controls,.showcase-about{display:none}'}</style>
               <p className="showcase-noscript">
                 Static 50 / 50 comparison shown without JavaScript: Shaded (
                 <code>rt -l0</code>) on the left, Edges (<code>rtedge</code>) on the right. Enable
