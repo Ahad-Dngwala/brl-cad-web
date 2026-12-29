@@ -20,6 +20,7 @@ export const Navigation: React.FC<IProps> = () => {
   const [isOpen, setIsOpen, navContainer] = useOutside(false);
   const [theme, toggleTheme] = useTheme();
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navListRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     setIsOpen(false);
@@ -31,6 +32,25 @@ export const Navigation: React.FC<IProps> = () => {
       if (event.key === 'Escape') {
         setIsOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== 'Tab' || !toggleRef.current?.getClientRects().length) return;
+      const links = navListRef.current?.querySelectorAll<HTMLAnchorElement>('a[href]');
+      if (!links || links.length === 0) return;
+      const firstLink = links[0];
+      const active = document.activeElement;
+      // On mobile, the fixed drawer follows the header button visually even though
+      // it precedes .nav-actions in DOM order (preserving desktop Tab order).
+      if (!event.shiftKey && active === toggleRef.current) {
+        event.preventDefault();
+        firstLink.focus();
+      } else if (event.shiftKey && active === firstLink) {
+        event.preventDefault();
+        toggleRef.current.focus();
+      } else if ((!event.shiftKey && active === links[links.length - 1])
+        || (event.shiftKey && active === toggleRef.current)) {
+        // Leave the disclosure in either direction without looping back into it.
+        setIsOpen(false);
       }
     };
     document.addEventListener('keydown', onKeyDown);
@@ -45,7 +65,7 @@ export const Navigation: React.FC<IProps> = () => {
         <BrlLogo size="md" />
         <h1>BRL-CAD</h1>
       </Link>
-      <ul id={MOBILE_NAV_ID} className="nav-links" data-open={isOpen}>
+      <ul ref={navListRef} id={MOBILE_NAV_ID} className="nav-links" data-open={isOpen}>
         {NAVIGATION_DATA.map((item) => {
           const isCurrent = currentPath === normalizePath(item.value);
           return (
