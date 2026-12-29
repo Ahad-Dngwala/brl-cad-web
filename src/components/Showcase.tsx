@@ -181,13 +181,13 @@ export const Showcase: React.FC = () => {
               })}
             </div>
 
-            {activeExample === 'split' ? (
-              <figure
-                id="showcase-example-panel-split"
-                role="tabpanel"
-                aria-labelledby="showcase-example-tab-split"
-                className="showcase-figure"
-              >
+            <div
+              id="showcase-example-panel-split"
+              role="tabpanel"
+              aria-labelledby="showcase-example-tab-split"
+              hidden={activeExample !== 'split'}
+            >
+              <figure className="showcase-figure">
                 <div className="showcase-stage">
                   <div
                     ref={frameRef}
@@ -297,13 +297,15 @@ export const Showcase: React.FC = () => {
                   </div>
                 </div>
               </figure>
-            ) : (
-              <div
-                id="showcase-example-panel-modes"
-                role="tabpanel"
-                aria-labelledby="showcase-example-tab-modes"
-                className="showcase-figure"
-              >
+            </div>
+
+            <div
+              id="showcase-example-panel-modes"
+              role="tabpanel"
+              aria-labelledby="showcase-example-tab-modes"
+              hidden={activeExample !== 'modes'}
+            >
+              <div className="showcase-figure">
                 <div className="showcase-stage">
                   <figure
                     id={`showcase-mode-panel-${selectedMode.id}`}
@@ -358,7 +360,7 @@ export const Showcase: React.FC = () => {
                   <p>{selectedMode.description}</p>
                 </div>
               </div>
-            )}
+            </div>
 
             <noscript>
               <p className="showcase-noscript">
