@@ -13,7 +13,7 @@ let runtimePromise: Promise<ParticlesRuntime> | null = null;
 
 const getParticlesRuntime = () => {
   if (!runtimePromise) {
-    runtimePromise = Promise.all([
+    const attempt: Promise<ParticlesRuntime> = Promise.all([
       import('@tsparticles/react'),
       import('tsparticles'),
     ]).then(([reactMod, tsparticlesMod]) => {
@@ -25,7 +25,13 @@ const getParticlesRuntime = () => {
         ParticlesProvider: reactMod.ParticlesProvider,
         loadParticles,
       };
+    }).catch((err) => {
+      if (runtimePromise === attempt) {
+        runtimePromise = null;
+      }
+      throw err;
     });
+    runtimePromise = attempt;
   }
   return runtimePromise;
 };
@@ -40,32 +46,52 @@ export const ParticlesBackground: React.FC = () => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     let active = true;
-    const load = () => {
-      getParticlesRuntime()
-        .then((mod) => {
-          if (active) setRuntime(mod);
-        })
-        .catch(() => {
-          // Decorative canvas failure must never break page rendering
-        });
-    };
-
+    let listenersAttached = false;
+    let loading = false;
     const events: ('pointerdown' | 'keydown' | 'scroll')[] = [
       'pointerdown',
       'keydown',
       'scroll',
     ];
-    const onFirstInteraction = () => {
-      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
-      load();
+
+    const detachListeners = (handler: () => void) => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      events.forEach((ev) => window.removeEventListener(ev, handler));
     };
+
+    const onInteraction = () => {
+      detachListeners(onInteraction);
+      if (!active || loading) return;
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      loading = true;
+      getParticlesRuntime()
+        .then((mod) => {
+          loading = false;
+          if (active && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            setRuntime(mod);
+          }
+        })
+        .catch(() => {
+          loading = false;
+          // Decorative canvas failure must never break page rendering; retry on next interaction.
+          if (active && !listenersAttached) {
+            listenersAttached = true;
+            events.forEach((ev) => {
+              window.addEventListener(ev, onInteraction, { once: true, passive: true });
+            });
+          }
+        });
+    };
+
+    listenersAttached = true;
     events.forEach((ev) => {
-      window.addEventListener(ev, onFirstInteraction, { once: true, passive: true });
+      window.addEventListener(ev, onInteraction, { once: true, passive: true });
     });
 
     return () => {
       active = false;
-      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
+      detachListeners(onInteraction);
     };
   }, []);
 
