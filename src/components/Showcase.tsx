@@ -1,7 +1,12 @@
 import { LINKS } from '@constants';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useId, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { GALLERY_IMAGES } from '../assets/gallery';
@@ -57,9 +62,13 @@ export const Showcase: React.FC = () => {
   const [activeExample, setActiveExample] = useState<ExampleId>('split');
   const [split, setSplit] = useState(50);
   const [animateSplit, setAnimateSplit] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
+  const activePointerIdRef = useRef<number | null>(null);
   const [selectedModeId, setSelectedModeId] = useState(renderModes[0].id);
   const [modalTopicIdx, setModalTopicIdx] = useState<number | null>(null);
+
+  useEffect(() => () => {
+    activePointerIdRef.current = null;
+  }, [activeExample]);
 
   const shadedMode = renderModes.find((mode) => mode.id === 'shaded') ?? renderModes[0];
   const edgesMode = renderModes.find((mode) => mode.id === 'edges') ?? renderModes[2];
@@ -82,22 +91,33 @@ export const Showcase: React.FC = () => {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsDragging(true);
+    if (activePointerIdRef.current !== null && activePointerIdRef.current !== event.pointerId) {
+      return;
+    }
+    activePointerIdRef.current = event.pointerId;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore capture errors for synthetic or already-released pointers.
+    }
     updateFromClientX(event.clientX);
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
+    if (activePointerIdRef.current !== event.pointerId) return;
     updateFromClientX(event.clientX);
   };
 
   const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
+    if (activePointerIdRef.current !== event.pointerId) return;
+    activePointerIdRef.current = null;
+    try {
+      if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Capture may already be released on cancel or lostpointercapture.
     }
-    setIsDragging(false);
   };
 
   const applyPreset = (value: number) => {
@@ -196,6 +216,7 @@ export const Showcase: React.FC = () => {
                     onPointerMove={handlePointerMove}
                     onPointerUp={handlePointerEnd}
                     onPointerCancel={handlePointerEnd}
+                    onLostPointerCapture={handlePointerEnd}
                   >
                     <Image
                       src={shadedAsset}
